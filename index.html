@@ -530,6 +530,7 @@ nav.filter-nav {
 /* Content Sections */
 main {
   padding: 36px 0 72px;
+  overflow-anchor: none;
 }
 
 section.content-section {
@@ -1792,14 +1793,14 @@ nav.filter-nav::after {
 <nav class="filter-nav" aria-label="Archive filters">
   <div class="wrap nav-row">
     <div class="filter-links">
-      <button class="filter-btn active" data-filter="all" onclick="filterCategory('all', this)">All Works</button>
-      <button class="filter-btn" data-filter="research" onclick="filterCategory('research', this)">Research</button>
-      <button class="filter-btn" data-filter="competitions" onclick="filterCategory('competitions', this)">Competitions</button>
-      <button class="filter-btn" data-filter="music" onclick="filterCategory('music', this)">Music</button>
+      <button type="button" class="filter-btn active" data-filter="all" onclick="filterCategory('all', this)">All Works</button>
+      <button type="button" class="filter-btn" data-filter="research" onclick="filterCategory('research', this)">Research</button>
+      <button type="button" class="filter-btn" data-filter="competitions" onclick="filterCategory('competitions', this)">Competitions</button>
+      <button type="button" class="filter-btn" data-filter="music" onclick="filterCategory('music', this)">Music</button>
       <span class="filter-divider" aria-hidden="true"></span>
-      <button class="filter-btn" data-filter="astrophysics" onclick="filterCategory('astrophysics', this)">Astrophysics</button>
-      <button class="filter-btn" data-filter="mathematics" onclick="filterCategory('mathematics', this)">Mathematics</button>
-      <button class="filter-btn" data-filter="physics" onclick="filterCategory('physics', this)">Physics</button>
+      <button type="button" class="filter-btn" data-filter="astrophysics" onclick="filterCategory('astrophysics', this)">Astrophysics</button>
+      <button type="button" class="filter-btn" data-filter="mathematics" onclick="filterCategory('mathematics', this)">Mathematics</button>
+      <button type="button" class="filter-btn" data-filter="physics" onclick="filterCategory('physics', this)">Physics</button>
     </div>
     <div class="nav-actions">
       <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Night Mode">
@@ -3421,13 +3422,20 @@ initTheme();
 function filterCategory(category, btn) {
   const buttons = document.querySelectorAll('.filter-btn');
   buttons.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
 
   const mainWrap = document.querySelector('main.wrap');
+  const header = document.querySelector('header.site-header');
+  const stickyAnchor = header ? header.offsetHeight : 0;
+  const savedScrollY = window.scrollY;
+  const wasScrolledPastHeader = savedScrollY > stickyAnchor;
+
   if (mainWrap) {
+    // Preserve container height momentarily so browser scroll anchoring never jumps to top
+    mainWrap.style.minHeight = mainWrap.offsetHeight + 'px';
     mainWrap.style.transition = 'opacity 0.1s ease, transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1)';
     mainWrap.style.opacity = '0.35';
-    mainWrap.style.transform = 'translate3d(-14px, 0, 0)';
+    mainWrap.style.transform = 'translate3d(-10px, 0, 0)';
   }
 
   setTimeout(() => {
@@ -3521,6 +3529,14 @@ function filterCategory(category, btn) {
     if (mainWrap) {
       mainWrap.style.transform = 'translate3d(0, 0, 0)';
       mainWrap.style.opacity = '1';
+      mainWrap.style.minHeight = '';
+    }
+
+    // Keep the reader anchored cleanly below the header instead of jumping to scrollY 0
+    if (wasScrolledPastHeader) {
+      window.scrollTo({ top: stickyAnchor, behavior: 'auto' });
+    } else if (window.scrollY !== savedScrollY) {
+      window.scrollTo({ top: savedScrollY, behavior: 'auto' });
     }
   }, 95);
 }

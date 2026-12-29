@@ -379,22 +379,29 @@ nav.filter-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg);
+  background: rgba(248, 246, 240, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border);
   padding: 10px 0;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+[data-theme="dark"] nav.filter-nav {
+  background: rgba(19, 20, 22, 0.92);
 }
 
 .nav-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .filter-links {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -404,18 +411,30 @@ nav.filter-nav {
 }
 .filter-links::-webkit-scrollbar { display: none; }
 
+.filter-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
 .filter-btn {
   background: transparent;
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink-muted);
-  padding: 6px 13px;
-  border-radius: 5px;
+  padding: 6px 11px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 .filter-btn:hover {
   color: var(--ink);
@@ -424,11 +443,26 @@ nav.filter-nav {
 .filter-btn:active {
   transform: scale(0.97);
 }
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  opacity: 0.72;
+  line-height: 1;
+}
 .filter-btn.active {
   color: var(--accent);
   background: var(--accent-dim);
-  border: 1px solid var(--accent-dim);
+  border-color: rgba(30, 58, 95, 0.2);
   font-weight: 600;
+}
+[data-theme="dark"] .filter-btn.active {
+  border-color: rgba(124, 165, 207, 0.28);
+}
+.filter-btn.active .filter-count {
+  color: inherit;
+  opacity: 0.85;
 }
 .filter-btn.active[data-filter="astrophysics"] {
   color: var(--astro);
@@ -454,29 +488,32 @@ nav.filter-nav {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-light);
 }
 
 .theme-toggle-btn {
-  background: var(--surface-inset);
+  background: var(--surface);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 20px;
+  padding: 6px 12px;
+  border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  transition: all 0.15s ease;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 .theme-toggle-btn:hover {
   color: var(--ink);
   border-color: var(--border-hover);
-  background: var(--surface);
+  background: var(--surface-hover);
 }
 
 /* Content Sections */
@@ -1681,12 +1718,13 @@ footer.site-footer {
 </header>
 
 <!-- STICKY FILTER NAVIGATION -->
-<nav class="filter-nav" aria-label="Discipline filters">
+<nav class="filter-nav" aria-label="Archive filters">
   <div class="wrap nav-row">
     <div class="filter-links">
-      <button class="filter-btn active" data-filter="all" onclick="filterCategory('all', this)">All Works</button>
-      <button class="filter-btn" data-filter="research" onclick="filterCategory('research', this)">Research</button>
-      <button class="filter-btn" data-filter="competitions" onclick="filterCategory('competitions', this)">Competitions</button>
+      <button class="filter-btn active" data-filter="all" onclick="filterCategory('all', this)">All Works <span class="filter-count">11</span></button>
+      <button class="filter-btn" data-filter="research" onclick="filterCategory('research', this)">Research <span class="filter-count">7</span></button>
+      <button class="filter-btn" data-filter="competitions" onclick="filterCategory('competitions', this)">Competitions <span class="filter-count">3</span></button>
+      <span class="filter-divider" aria-hidden="true"></span>
       <button class="filter-btn" data-filter="astrophysics" onclick="filterCategory('astrophysics', this)">Astrophysics</button>
       <button class="filter-btn" data-filter="mathematics" onclick="filterCategory('mathematics', this)">Mathematics</button>
       <button class="filter-btn" data-filter="physics" onclick="filterCategory('physics', this)">Physics</button>

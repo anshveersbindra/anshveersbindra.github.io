@@ -1590,20 +1590,35 @@ footer.site-footer {
   transform: translate3d(0, -2px, 0);
 }
 
-/* Hairline reading progress bar along bottom of sticky navbar */
-nav.filter-nav::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(var(--scroll-progress, 0));
-  transition: transform 0.08s linear;
-  pointer-events: none;
-  opacity: 0.72;
+/* Directional section & card entrance animations */
+@keyframes sectionSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sectionSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.enter-from-right {
+  animation: sectionSlideRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enter-from-left {
+  animation: sectionSlideLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Theme icon spin on toggle */
@@ -3374,26 +3389,8 @@ function toggleTheme() {
 
 initTheme();
 
-// Scroll-triggered reading progress bar & card reveals
+// Scroll-triggered card reveals
 (function () {
-  const nav = document.querySelector('nav.filter-nav');
-  let ticking = false;
-  function updateProgress() {
-    if (!nav) return;
-    const doc = document.documentElement;
-    const scrollable = doc.scrollHeight - doc.clientHeight;
-    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    nav.style.setProperty('--scroll-progress', progress.toFixed(4));
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateProgress);
-      ticking = true;
-    }
-  }, { passive: true });
-  updateProgress();
-
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced && 'IntersectionObserver' in window) {
     const targets = document.querySelectorAll('.paper-card, .series-banner');
@@ -3419,26 +3416,39 @@ initTheme();
   }
 })();
 
+let activeFilterIndex = 0;
+let filterTimer = null;
+
 function filterCategory(category, btn) {
-  const buttons = document.querySelectorAll('.filter-btn');
+  const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+  const nextIndex = btn ? buttons.indexOf(btn) : 0;
+  const dir = nextIndex >= activeFilterIndex ? 1 : -1;
+  activeFilterIndex = nextIndex >= 0 ? nextIndex : 0;
+
   buttons.forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+
+  if (filterTimer) {
+    clearTimeout(filterTimer);
+    filterTimer = null;
+  }
 
   const mainWrap = document.querySelector('main.wrap');
   const header = document.querySelector('header.site-header');
   const stickyAnchor = header ? header.offsetHeight : 0;
   const savedScrollY = window.scrollY;
   const wasScrolledPastHeader = savedScrollY > stickyAnchor;
+  const enterClass = dir >= 0 ? 'enter-from-right' : 'enter-from-left';
 
   if (mainWrap) {
-    // Preserve container height momentarily so browser scroll anchoring never jumps to top
     mainWrap.style.minHeight = mainWrap.offsetHeight + 'px';
-    mainWrap.style.transition = 'opacity 0.1s ease, transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1)';
-    mainWrap.style.opacity = '0.35';
-    mainWrap.style.transform = 'translate3d(-10px, 0, 0)';
+    mainWrap.style.transition = 'opacity 0.14s cubic-bezier(0.4, 0, 1, 1), transform 0.14s cubic-bezier(0.4, 0, 1, 1)';
+    mainWrap.style.opacity = '0';
+    mainWrap.style.transform = `translate3d(${dir * -16}px, 0, 0)`;
   }
 
-  setTimeout(() => {
+  filterTimer = setTimeout(() => {
+    filterTimer = null;
     const papersSection = document.getElementById('papers');
     const compSection = document.getElementById('competitions');
     const musicSection = document.getElementById('music');
@@ -3448,97 +3458,103 @@ function filterCategory(category, btn) {
 
     let delayIdx = 0;
 
-    function revealCard(el) {
+    function revealEl(el) {
       el.style.display = '';
       el.classList.add('is-visible');
       el.style.transitionDelay = '0ms';
-      el.classList.remove('card-enter');
+      el.classList.remove('card-enter', 'enter-from-right', 'enter-from-left');
       void el.offsetWidth;
-      el.style.animationDelay = (delayIdx * 45) + 'ms';
-      el.classList.add('card-enter');
+      el.style.animationDelay = Math.min(delayIdx * 48, 280) + 'ms';
+      el.classList.add(enterClass);
       delayIdx++;
     }
 
     function hideCard(el) {
       el.style.display = 'none';
-      el.classList.remove('card-enter');
+      el.classList.remove('card-enter', 'enter-from-right', 'enter-from-left');
+    }
+
+    function animateSectionHead(sec) {
+      if (!sec) return;
+      const head = sec.querySelector('.section-header');
+      if (head) revealEl(head);
     }
 
     if (category === 'all') {
-      if (papersSection) papersSection.style.display = '';
-      if (compSection) compSection.style.display = '';
-      if (musicSection) musicSection.style.display = '';
+      if (papersSection) { papersSection.style.display = ''; animateSectionHead(papersSection); }
+      researchCards.forEach(revealEl);
       seriesBanners.forEach(b => { b.style.display = ''; b.classList.add('is-visible'); });
-      researchCards.forEach(revealCard);
-      compCards.forEach(revealCard);
+      if (compSection) { compSection.style.display = ''; animateSectionHead(compSection); }
+      compCards.forEach(revealEl);
       if (musicSection) {
+        musicSection.style.display = '';
+        animateSectionHead(musicSection);
         const mc = musicSection.querySelector('.paper-card');
-        if (mc) revealCard(mc);
+        if (mc) revealEl(mc);
       }
     } else if (category === 'research') {
-      if (papersSection) papersSection.style.display = '';
+      if (papersSection) { papersSection.style.display = ''; animateSectionHead(papersSection); }
       if (compSection) compSection.style.display = 'none';
       if (musicSection) musicSection.style.display = 'none';
       seriesBanners.forEach(b => { b.style.display = ''; b.classList.add('is-visible'); });
-      researchCards.forEach(revealCard);
+      researchCards.forEach(revealEl);
     } else if (category === 'competitions') {
       if (papersSection) papersSection.style.display = 'none';
-      if (compSection) compSection.style.display = '';
+      if (compSection) { compSection.style.display = ''; animateSectionHead(compSection); }
       if (musicSection) musicSection.style.display = 'none';
       seriesBanners.forEach(hideCard);
-      compCards.forEach(revealCard);
+      compCards.forEach(revealEl);
     } else if (category === 'music') {
       if (papersSection) papersSection.style.display = 'none';
       if (compSection) compSection.style.display = 'none';
-      if (musicSection) musicSection.style.display = '';
-      seriesBanners.forEach(hideCard);
       if (musicSection) {
+        musicSection.style.display = '';
+        animateSectionHead(musicSection);
         const mc = musicSection.querySelector('.paper-card');
-        if (mc) revealCard(mc);
+        if (mc) revealEl(mc);
       }
+      seriesBanners.forEach(hideCard);
     } else {
-      // Discipline filters: astrophysics, mathematics, physics across both Research and Competitions
       if (musicSection) musicSection.style.display = 'none';
-      let researchShown = 0;
+      const showBanner = category === 'astrophysics';
+      if (papersSection) {
+        const hasMatch = Array.from(researchCards).some(c => c.getAttribute('data-category') === category);
+        papersSection.style.display = hasMatch ? '' : 'none';
+        if (hasMatch) animateSectionHead(papersSection);
+      }
       seriesBanners.forEach(b => {
-        if (b.getAttribute('data-category') === category) { b.style.display = ''; b.classList.add('is-visible'); }
+        if (showBanner && b.getAttribute('data-category') === category) revealEl(b);
         else hideCard(b);
       });
       researchCards.forEach(card => {
-        if (card.getAttribute('data-category') === category) {
-          revealCard(card);
-          researchShown++;
-        } else {
-          hideCard(card);
-        }
+        if (card.getAttribute('data-category') === category) revealEl(card);
+        else hideCard(card);
       });
-      if (papersSection) papersSection.style.display = researchShown > 0 ? '' : 'none';
 
-      let compShown = 0;
+      if (compSection) {
+        const hasCompMatch = Array.from(compCards).some(c => c.getAttribute('data-category') === category);
+        compSection.style.display = hasCompMatch ? '' : 'none';
+        if (hasCompMatch) animateSectionHead(compSection);
+      }
       compCards.forEach(card => {
-        if (card.getAttribute('data-category') === category) {
-          revealCard(card);
-          compShown++;
-        } else {
-          hideCard(card);
-        }
+        if (card.getAttribute('data-category') === category) revealEl(card);
+        else hideCard(card);
       });
-      if (compSection) compSection.style.display = compShown > 0 ? '' : 'none';
     }
 
     if (mainWrap) {
+      mainWrap.style.transition = 'opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
       mainWrap.style.transform = 'translate3d(0, 0, 0)';
       mainWrap.style.opacity = '1';
       mainWrap.style.minHeight = '';
     }
 
-    // Keep the reader anchored cleanly below the header instead of jumping to scrollY 0
     if (wasScrolledPastHeader) {
       window.scrollTo({ top: stickyAnchor, behavior: 'auto' });
     } else if (window.scrollY !== savedScrollY) {
       window.scrollTo({ top: savedScrollY, behavior: 'auto' });
     }
-  }, 95);
+  }, 135);
 }
 
 function toggleViewer(id) {

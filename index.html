@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anshveer Bindra — Research &amp; Score Archive</title>
-<meta name="description" content="Academic research archive and chamber music score catalog of Anshveer Bindra: manuscripts in astrophysics, pure mathematics, and physics, alongside an original string quartet.">
+<meta name="description" content="Research archive and chamber music score catalog of Anshveer Bindra: manuscripts in astrophysics, pure mathematics, and physics, competition research, and an original string quartet.">
 
 <!-- Favicons -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,27 +12,27 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="shortcut icon" href="favicon.ico">
-<meta name="theme-color" content="#F4F5F7">
+<meta name="theme-color" content="#f9f8f5" id="meta-theme-color">
 
-<!-- Prevent flash of incorrect theme -->
+<!-- Apply saved or system theme before first paint -->
 <script>
 (function () {
   try {
     var saved = localStorage.getItem('site-theme');
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if ((saved === 'dark') || (!saved && prefersDark)) {
+    if (saved === 'dark' || (!saved && prefersDark)) {
       document.documentElement.setAttribute('data-theme', 'dark');
     }
   } catch (e) {}
 })();
 </script>
 
-<!-- Fonts: Newsreader (editorial serif), Inter (UI sans), JetBrains Mono (DOIs, dates, tags) -->
+<!-- Editorial Typography: Newsreader (serif), Inter (UI sans), JetBrains Mono (DOIs, ORCID, dates, tags) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- KaTeX -->
+<!-- KaTeX for mathematical typesetting -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
@@ -48,41 +48,45 @@
 
 <style>
 /* ==========================================================================
-   CLASSIC ACADEMIC PALETTE (COOL PAPER WHITE + OXFORD NAVY / SLATE DARK)
+   PRINT-INSPIRED DUAL-THEME PALETTE (NO SHADOWS, NO GRADIENTS, NO PILLS)
    ========================================================================== */
 :root {
-  --bg: #F4F5F7;
-  --card: #FFFFFF;
-  --surface: #F7F8FA;
-  --ink: #14171A;
-  --ink-secondary: #343A42;
-  --ink-muted: #5E6772;
-  --rule: #DCE0E5;
-  --rule-strong: #C2C8D1;
-  --accent: #1B3B6F;
-  --accent-hover: #11274C;
+  --bg: #f9f8f5;
+  --surface: #f2f0ea;
+  --surface-hover: #eae6dd;
+  --ink: #1a1917;
+  --ink-secondary: #3d3b35;
+  --ink-muted: #65625a;
+  --rule: #d9d4c8;
+  --rule-strong: #b6afa0;
+  --accent: #1d3557;
+  --accent-hover: #10223a;
+  --music-accent: #7a4419;
+
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0F1217;
-  --card: #161A22;
-  --surface: #1C212B;
-  --ink: #E6E9EE;
-  --ink-secondary: #C2C8D2;
-  --ink-muted: #8E97A6;
-  --rule: #262C38;
-  --rule-strong: #394252;
-  --accent: #7BA4DC;
-  --accent-hover: #9BBCE8;
+  --bg: #141413;
+  --surface: #1d1c1a;
+  --surface-hover: #262522;
+  --ink: #e8e4dc;
+  --ink-secondary: #c1bcb2;
+  --ink-muted: #938e84;
+  --rule: #2e2d29;
+  --rule-strong: #46443e;
+  --accent: #8fb2d9;
+  --accent-hover: #b4cde8;
+  --music-accent: #d9a06a;
+
   color-scheme: dark;
 }
 
 /* ==========================================================================
-   RESET & BASE TYPOGRAPHY
+   BASE & TYPOGRAPHY
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -90,31 +94,53 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 64px;
 }
 
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 0.96rem;
-  line-height: 1.65;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--ink);
+  margin: 0;
+  text-align: left;
+  font-optical-sizing: auto;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 66ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
 }
 
 a {
   color: var(--accent);
-  text-decoration: none;
-  text-underline-offset: 0.18em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
   color: var(--accent-hover);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 
 a:focus-visible,
@@ -125,169 +151,171 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-img {
-  display: block;
-  max-width: 100%;
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface);
+  padding: 1px 4px;
+  border: 1px solid var(--rule);
 }
 
 .wrap {
-  width: 100%;
-  max-width: 860px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 0 24px;
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
+  padding: 0 28px;
 }
 
 /* ==========================================================================
-   HEADER / MASTHEAD
+   MASTHEAD
    ========================================================================== */
-.site-header {
-  background-color: var(--card);
-  padding: 3rem 0 2.5rem;
-  border-bottom: 1px solid var(--rule);
+.masthead {
+  padding: 56px 0 36px;
 }
 
-.masthead {
+.masthead-grid {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
 }
 
 .portrait {
-  width: 108px;
-  height: 128px;
+  width: 112px;
+  height: 132px;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
+  display: block;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  background: var(--surface);
 }
 
-[data-theme="dark"] .portrait {
-  filter: brightness(0.92);
-}
-
-.masthead-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 0.25rem;
+.masthead-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
 }
 
 .masthead-title {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.masthead-subtitle {
-  margin: 0 0 0.9rem;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: clamp(2.1rem, 4.2vw, 2.75rem);
   font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.masthead-desc {
-  margin: 0 0 1.1rem;
-  max-width: 64ch;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
 }
 
 .masthead-meta {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px 18px;
   align-items: center;
-  gap: 0.3rem 0.65rem;
-  font-family: var(--font-sans);
-  font-size: 0.83rem;
-  color: var(--ink-muted);
-}
-
-.masthead-meta .orcid {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
-}
-
-.masthead-meta .sep {
-  color: var(--rule-strong);
-  user-select: none;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
 }
 
 .masthead-meta a {
   color: var(--ink-secondary);
+  text-decoration-color: var(--rule-strong);
 }
 
 .masthead-meta a:hover {
   color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.masthead-desc {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+  margin-bottom: 18px;
+}
+
+.masthead-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.masthead-toc a {
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 2px;
+}
+
+.masthead-toc a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.toc-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-left: 4px;
 }
 
 /* ==========================================================================
-   STICKY NAVIGATION & THEME TOGGLE
+   STICKY NAVIGATION & FILTER BAR
    ========================================================================== */
-.filter-nav {
+.site-nav {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--card);
+  background: var(--bg);
+  border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
 }
 
-.nav-row {
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  min-height: 48px;
+  gap: 16px;
+  min-height: 46px;
 }
 
-.filter-links {
+.filter-group {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 6px 0;
 }
 
-.filter-links::-webkit-scrollbar {
+.filter-group::-webkit-scrollbar {
   display: none;
 }
 
-.filter-divider {
+.filter-sep {
   width: 1px;
   height: 14px;
-  background-color: var(--rule-strong);
+  background: var(--rule);
+  margin: 0 8px;
   flex-shrink: 0;
 }
 
 .filter-btn {
   appearance: none;
-  background: none;
+  background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 13px 0 11px;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 400;
   color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 8px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .filter-btn:hover {
@@ -296,779 +324,748 @@ img {
 
 .filter-btn.active {
   color: var(--accent);
-  font-weight: 500;
   border-bottom-color: var(--accent);
 }
 
-.theme-toggle-btn {
+.theme-btn {
   appearance: none;
-  background-color: var(--surface);
+  background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: 5px 10px;
+  color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  padding: 4px 10px;
   cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.theme-toggle-btn:hover {
+.theme-btn:hover {
   border-color: var(--rule-strong);
   color: var(--ink);
 }
 
-/* ==========================================================================
-   MAIN SECTIONS
-   ========================================================================== */
-main.wrap {
-  padding-top: 0.5rem;
-  padding-bottom: 4.5rem;
+.theme-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
 }
 
-.content-section {
+/* ==========================================================================
+   SECTIONS & EDITORIAL CATALOG ENTRIES
+   ========================================================================== */
+main {
+  padding-bottom: 80px;
+}
+
+.catalog-section {
+  padding-top: 56px;
+}
+
+.catalog-section-head {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.catalog-section-head h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.catalog-section-note {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-intro {
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin-top: 16px;
+  margin-bottom: 8px;
+  max-width: 66ch;
+}
+
+/* Music section subtle typographic distinction */
+#music .catalog-section-head {
+  border-bottom-color: var(--music-accent);
+}
+
+#music .catalog-section-head h2 {
+  color: var(--music-accent);
+}
+
+/* Series note (Pulsar Parts I & II) */
+.series-group {
+  border-left: 2px solid var(--accent);
+  padding-left: 24px;
+  margin: 4rem 0 0;
+}
+
+.series-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+
+.series-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.series-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.series-desc {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* Individual Entry (unboxed, separated by hairline rule, 4rem+ whitespace) */
+.entry {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.catalog-section > .entry:first-of-type {
   padding-top: 3rem;
 }
 
-.content-section + .content-section {
-  margin-top: 1.5rem;
+.series-group .entry {
+  padding: 2.75rem 0;
 }
 
-.section-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--rule-strong);
+.series-group .entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0.5rem;
 }
 
-.section-index {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--ink-muted);
-  margin-bottom: 0.15rem;
+.series-group + .entry {
+  border-top: 1px solid var(--rule);
+  margin-top: 3.5rem;
+  padding-top: 3.5rem;
 }
 
-.section-header h2 {
-  margin: 0 0 0.3rem;
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.section-header p {
-  margin: 0;
-  max-width: 66ch;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-
-/* Series note (Pulsar Demographics Parts I & II) */
-.series-note {
-  margin: 1.5rem 0 1rem;
-  padding: 1rem 1.25rem;
-  background-color: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: 3px;
-}
-
-.series-note-label {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.15rem;
-}
-
-.series-note-title {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.series-note p {
-  margin: 0;
-  max-width: 66ch;
-  font-size: 0.9rem;
-  line-height: 1.58;
-  color: var(--ink-secondary);
-}
-
-/* ==========================================================================
-   PAPER & SCORE CARDS (CLEAN, UN-AI, FLAT, PRINT-DISCIPLINED)
-   ========================================================================== */
-.entry {
-  background-color: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 1.65rem 1.85rem;
-  margin-bottom: 1.25rem;
-  transition: border-color 0.15s ease;
-}
-
-.entry:hover {
-  border-color: var(--rule-strong);
-}
-
-.entry-meta-top {
+.entry-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.55rem;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
   color: var(--ink-muted);
-}
-
-.entry-taxonomy {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.45rem;
-}
-
-.entry-taxonomy .sep {
-  color: var(--rule-strong);
+  margin-bottom: 10px;
 }
 
 .entry-tag {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
   color: var(--accent);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.entry-tag-music {
+  color: var(--music-accent);
 }
 
 .entry-status {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 500;
   color: var(--ink);
+  font-weight: 500;
 }
 
-.entry-discipline {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-}
-
-.entry-date {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-  white-space: nowrap;
+.entry-sep {
+  color: var(--rule-strong);
+  user-select: none;
 }
 
 .entry-title {
-  margin: 0 0 0.35rem;
-  max-width: 66ch;
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
+  font-size: clamp(1.32rem, 2.4vw, 1.56rem);
   font-weight: 500;
   line-height: 1.28;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  max-width: 44ch;
+  margin-bottom: 8px;
 }
 
 .entry-authors {
-  margin: 0 0 0.95rem;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--ink-muted);
-}
-
-.entry-venue {
-  font-style: italic;
-  color: var(--ink-secondary);
+  margin-bottom: 16px;
 }
 
 .entry-abstract {
-  margin: 0 0 1.2rem;
-  max-width: 66ch;
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--ink-secondary);
+  max-width: 66ch;
+  margin-bottom: 18px;
 }
 
-/* Single inline metadata & action bar separated by middle dots */
+.entry-doi {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+  word-break: break-all;
+}
+
+.entry-doi a {
+  color: var(--ink-secondary);
+  text-decoration-color: var(--rule-strong);
+}
+
+.entry-doi a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Action Links (flat typographic hairline controls) */
 .entry-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.6rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--rule);
+  gap: 10px 20px;
   font-family: var(--font-sans);
-  font-size: 0.83rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-.entry-actions .sep {
-  color: var(--rule-strong);
-  user-select: none;
-}
-
-.inline-action {
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.action-link,
+.action-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 2px 0;
   cursor: pointer;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.inline-action:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-}
-
-.inline-action-muted {
-  color: var(--ink-secondary);
-  font-weight: 400;
-}
-
-.inline-action-muted:hover {
+.action-link:hover,
+.action-btn:hover {
   color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
-.inline-doi {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-}
-
-.inline-doi:hover {
+.action-btn-primary {
   color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.action-caret {
+  display: inline-block;
+  font-size: 0.78rem;
+  transition: transform 0.15s ease;
 }
 
 /* ==========================================================================
-   EXPANDABLE DERIVATION / ANALYSIS DRAWER
+   COLLAPSIBLE TECHNICAL NOTES & DERIVATIONS
    ========================================================================== */
-details.derivation {
-  margin-top: 0.9rem;
+.analysis-drawer {
+  margin-top: 20px;
   border-top: 1px solid var(--rule);
 }
 
-details.derivation > summary {
+.analysis-drawer > summary {
   list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.7rem 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 0.83rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
   cursor: pointer;
-  user-select: none;
-  transition: color 0.15s ease;
-}
-
-details.derivation > summary::-webkit-details-marker {
-  display: none;
-}
-
-details.derivation > summary:hover {
-  color: var(--accent);
-}
-
-details.derivation > summary .drawer-arrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
-  transition: transform 0.18s ease;
-}
-
-details.derivation[open] > summary .drawer-arrow {
-  transform: rotate(180deg);
-}
-
-details.derivation[open] > summary {
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-
-.derivation-body {
-  padding: 0.5rem 0 0.25rem 1.15rem;
-  border-left: 2px solid var(--rule);
-  max-width: 66ch;
-}
-
-.derivation-body h4 {
-  margin: 1.5rem 0 0.45rem;
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.derivation-body h4:first-child {
-  margin-top: 0.2rem;
-}
-
-.derivation-body h5 {
-  margin: 1.35rem 0 0.4rem;
+  padding: 12px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.derivation-body p {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-serif);
-  font-size: 0.99rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-}
-
-.derivation-body ul,
-.derivation-body ol {
-  margin: 0 0 0.95rem;
-  padding-left: 1.35rem;
-  font-family: var(--font-serif);
-  font-size: 0.97rem;
-  line-height: 1.64;
-  color: var(--ink-secondary);
-}
-
-.derivation-body li {
-  margin-bottom: 0.4rem;
-}
-
-.derivation-body strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* Equation display block */
-.equation-box {
-  margin: 1.25rem 0;
-  padding: 1rem 1.2rem;
-  background-color: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  overflow-x: auto;
-}
-
-.equation-label {
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-
-.equation-display {
-  text-align: center;
-  padding: 0.2rem 0;
-  overflow-x: auto;
-  color: var(--ink);
-}
-
-.equation-display .katex-display {
-  margin: 0.4em 0;
-}
-
-.equation-explanation {
-  margin-top: 0.6rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  line-height: 1.55;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
-details.technical-notes {
-  margin-top: 1rem;
-  border-top: 1px solid var(--rule);
-  padding-top: 0.45rem;
+.analysis-drawer > summary::-webkit-details-marker {
+  display: none;
 }
 
-details.technical-notes summary {
+.analysis-drawer > summary:hover,
+.analysis-drawer[open] > summary {
+  color: var(--ink);
+}
+
+.summary-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.analysis-drawer[open] .summary-indicator::before {
+  content: 'Collapse −';
+}
+
+.analysis-drawer:not([open]) .summary-indicator::before {
+  content: 'Expand +';
+}
+
+.analysis-body {
+  padding: 16px 0 8px 20px;
+  border-left: 1px solid var(--rule-strong);
+  margin-top: 8px;
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.analysis-body h4 {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.6em 0 0.55em;
+  max-width: 66ch;
+}
+
+.analysis-body h4:first-child {
+  margin-top: 0;
+}
+
+.analysis-body p,
+.analysis-body ul,
+.analysis-body ol {
+  max-width: 66ch;
+  margin: 0 0 0.9em;
+}
+
+.analysis-body ul,
+.analysis-body ol {
+  padding-left: 1.35em;
+}
+
+.analysis-body li {
+  margin-bottom: 0.45em;
+}
+
+.analysis-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Key Equations (clean editorial display block, no shadow) */
+.eq-block {
+  max-width: 66ch;
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+}
+
+.eq-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.eq-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  color: var(--ink);
+}
+
+.eq-display .katex-display {
+  margin: 0.4em 0;
+}
+
+.eq-note {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Tables */
+.table-wrap {
+  max-width: 66ch;
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.catalog-table th,
+.catalog-table td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.catalog-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.catalog-table td strong {
+  color: var(--ink);
+}
+
+/* Nested technical sub-drawer */
+.sub-drawer {
+  max-width: 66ch;
+  margin-top: 1.2em;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.sub-drawer summary {
+  cursor: pointer;
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
-  cursor: pointer;
-  padding: 0.2rem 0;
 }
 
-details.technical-notes summary:hover {
+.sub-drawer summary:hover {
   color: var(--ink);
 }
 
-.technical-body {
-  padding-top: 0.35rem;
+.sub-drawer p {
+  margin-top: 8px;
   font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-/* Tables (clean academic booktabs style) */
-.table-scroll {
-  overflow-x: auto;
-  margin: 1.15rem 0;
-}
-
-table.data-table,
-table.method-table,
-table.synth-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-}
-
-table.data-table th,
-table.method-table th,
-table.synth-table th {
-  text-align: left;
-  font-weight: 600;
-  font-size: 0.78rem;
-  color: var(--ink);
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--rule-strong);
-  white-space: nowrap;
-}
-
-table.data-table td,
-table.method-table td,
-table.synth-table td {
-  padding: 0.5rem 0.7rem;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-secondary);
-  vertical-align: top;
-}
-
-table.data-table tr:last-child td,
-table.method-table tr:last-child td,
-table.synth-table tr:last-child td {
-  border-bottom: none;
 }
 
 /* ==========================================================================
-   MUSIC SECTION: AUDIO & MODULAR INTERVAL GENERATOR
+   INLINE PDF VIEWER
    ========================================================================== */
-.score-audio {
-  margin: 1.25rem 0;
-  padding: 1rem 1.15rem;
-  background-color: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+.inline-viewer {
+  display: none;
+  margin-top: 22px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
 }
 
-.score-audio-header {
+.inline-viewer.active {
+  display: block;
+}
+
+.viewer-bar {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.65rem;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
 }
 
-.score-audio-title {
+.viewer-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.viewer-bar a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.viewer-bar a:hover {
+  color: var(--accent);
+}
+
+.viewer-close {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.viewer-close:hover {
+  color: var(--accent);
+}
+
+.inline-viewer object {
+  width: 100%;
+  height: 70vh;
+  min-height: 460px;
+  display: block;
+}
+
+.viewer-fallback {
+  padding: 20px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   AUDIO PLAYER & MODULAR INTERVAL GENERATOR
+   ========================================================================== */
+.audio-panel {
+  max-width: 66ch;
+  margin: 24px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.audio-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.audio-panel-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--ink);
 }
 
-.score-audio-meta {
+.audio-panel-meta {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--ink-muted);
 }
 
-audio.styled-player {
+.audio-panel audio {
   width: 100%;
   height: 36px;
   display: block;
 }
 
-.modular-generator {
-  margin: 1.25rem 0 1.4rem;
-  padding: 1.15rem 1.2rem;
-  background-color: var(--surface);
+.generator-panel {
+  max-width: 66ch;
+  margin: 24px 0 26px;
+  padding: 18px 20px;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-top: 2px solid var(--music-accent);
+  background: var(--bg);
 }
 
 .generator-title {
-  margin: 0 0 0.25rem;
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 500;
   color: var(--ink);
+  margin-bottom: 4px;
 }
 
 .generator-caption {
-  margin: 0 0 1rem;
-  max-width: 66ch;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.generator-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+}
+
+.generator-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
-.synth-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.8rem 1rem;
-}
-
-.synth-controls label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-}
-
-.synth-controls select {
+.generator-controls select {
   appearance: auto;
-  background-color: var(--card);
-  color: var(--ink);
+  background: var(--surface);
   border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  padding: 0.44rem 0.6rem;
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  padding: 6px 8px;
   min-width: 210px;
 }
 
-.synth-btn {
+.generator-play {
   appearance: none;
-  background-color: var(--accent);
-  color: #FFFFFF;
+  background: var(--accent);
   border: 1px solid var(--accent);
-  border-radius: 3px;
-  padding: 0.46rem 0.95rem;
+  color: #f9f8f5;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  padding: 7px 14px;
   cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-[data-theme="dark"] .synth-btn {
-  color: #0F1217;
+[data-theme="dark"] .generator-play {
+  color: #141413;
 }
 
-.synth-btn:hover {
-  background-color: var(--accent-hover);
+.generator-play:hover {
+  background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
-.synth-output:not(:empty) {
-  margin-top: 1.1rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--rule);
+.synth-output {
+  margin-top: 16px;
+}
+
+.synth-output:empty {
+  display: none;
 }
 
 .synth-table {
-  font-size: 0.78rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
 }
 
-.synth-table th {
-  font-size: 0.75rem;
+.synth-table th,
+.synth-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
   white-space: nowrap;
 }
 
-.synth-table td {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  text-align: center;
-  padding: 0.38rem 0.45rem;
+.synth-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding-left: 0;
 }
 
 .synth-table tr.pitch-row td {
-  font-weight: 500;
   color: var(--ink);
+  font-weight: 500;
 }
 
 .synth-progression {
-  margin-top: 0.8rem;
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.4rem;
+  gap: 4px 6px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-secondary);
 }
 
 .synth-progression-label {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
   color: var(--ink-muted);
-  margin-right: 0.2rem;
+  margin-right: 4px;
 }
 
 .prog-note {
-  padding: 1px 6px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  background-color: var(--card);
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
   color: var(--ink);
 }
 
 .prog-note.tonic {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--music-accent);
+  color: var(--music-accent);
   font-weight: 500;
 }
 
 .prog-arrow {
   color: var(--ink-muted);
-  font-size: 0.72rem;
-}
-
-/* ==========================================================================
-   SHARED PDF MODAL VIEWER (<dialog>)
-   ========================================================================== */
-dialog.pdf-modal {
-  padding: 0;
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  background-color: var(--card);
-  color: var(--ink);
-  width: min(1040px, 94vw);
-  height: min(88vh, 920px);
-  max-width: none;
-  max-height: none;
-}
-
-dialog.pdf-modal::backdrop {
-  background-color: rgba(15, 18, 23, 0.6);
-}
-
-.pdf-modal-inner {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-}
-
-.pdf-modal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 1.15rem;
-  border-bottom: 1px solid var(--rule);
-  background-color: var(--surface);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-}
-
-.pdf-modal-title {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pdf-modal-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-shrink: 0;
-  font-size: 0.8rem;
-}
-
-.pdf-modal-actions .sep {
-  color: var(--rule-strong);
-}
-
-.pdf-modal-close {
-  appearance: none;
-  background-color: var(--card);
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  padding: 3px 9px;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.pdf-modal-close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.pdf-modal-frame {
-  flex: 1;
-  width: 100%;
-  border: none;
-  background-color: var(--surface);
 }
 
 /* ==========================================================================
    FOOTER
    ========================================================================== */
 .site-footer {
-  background-color: var(--card);
-  border-top: 1px solid var(--rule);
-  padding: 1.75rem 0 2.25rem;
+  border-top: 1px solid var(--rule-strong);
+  padding: 28px 0 44px;
   font-family: var(--font-sans);
   font-size: 0.82rem;
   color: var(--ink-muted);
 }
 
-.footer-row {
+.footer-inner {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.footer-row strong {
-  font-weight: 600;
+.footer-inner strong {
   color: var(--ink);
+  font-weight: 500;
 }
 
-.footer-row a {
+.footer-inner a {
   color: var(--ink-muted);
+  text-decoration: none;
 }
 
-.footer-row a:hover {
+.footer-inner a:hover {
   color: var(--accent);
 }
 
@@ -1077,496 +1074,467 @@ dialog.pdf-modal::backdrop {
    ========================================================================== */
 @media (max-width: 680px) {
   .wrap {
-    padding: 0 16px;
-  }
-
-  .site-header {
-    padding: 2rem 0 1.75rem;
+    padding: 0 20px;
   }
 
   .masthead {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
+    padding: 36px 0 28px;
+  }
+
+  .masthead-grid {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 18px;
   }
 
   .portrait {
-    width: 82px;
-    height: 96px;
+    width: 84px;
+    height: 100px;
   }
 
-  .nav-row {
-    gap: 0.75rem;
+  .masthead-title {
+    font-size: 1.85rem;
   }
 
-  .filter-links {
-    gap: 0.95rem;
+  .series-group {
+    padding-left: 16px;
   }
 
   .entry {
-    padding: 1.25rem 1.2rem;
+    padding: 3rem 0;
   }
 
-  .entry-title {
-    font-size: 1.26rem;
+  .analysis-body {
+    padding-left: 14px;
   }
 
-  .derivation-body {
-    padding-left: 0.9rem;
-  }
-
-  .synth-controls select,
-  .synth-controls label,
-  .synth-btn {
+  .generator-controls select {
     min-width: 0;
     width: 100%;
   }
 
-  dialog.pdf-modal {
-    width: 98vw;
-    height: 92vh;
+  .generator-controls label {
+    width: 100%;
   }
 
-  .pdf-modal-title {
-    font-size: 0.9rem;
+  .generator-play {
+    width: 100%;
+  }
+
+  .inline-viewer object {
+    height: 60vh;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 440px) {
+  .masthead-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .portrait {
+    width: 96px;
+    height: 112px;
+  }
+
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .filter-btn {
+    padding: 6px 6px;
+    font-size: 0.76rem;
+  }
+
+  .filter-sep {
+    margin: 0 4px;
   }
 }
 </style>
 </head>
 <body>
 
-<!-- ======================================================================
-     MASTHEAD
-     ====================================================================== -->
-<header class="site-header" id="top">
-  <div class="wrap masthead">
-    <img src="anshveer-bindra.jpg" alt="Anshveer Bindra" class="portrait" width="112" height="132">
-    <div>
-      <div class="masthead-eyebrow">Research Archive &amp; Score Catalog</div>
-      <h1 class="masthead-title">Anshveer Bindra</h1>
-      <p class="masthead-subtitle">Astrophysics &middot; Mathematics &middot; Physics &middot; Composition</p>
-      <p class="masthead-desc">
-        An archive of ten research manuscripts, competition papers, and expository treatises across celestial mechanics, pulsar demographics, discrete dynamical systems, and mathematical physics, alongside an original chamber work in modular serialism.
-      </p>
-      <div class="masthead-meta">
-        <a class="orcid" href="https://orcid.org/0009-0008-3593-1450" target="_blank" rel="noopener">ORCID 0009-0008-3593-1450</a>
-        <span class="sep">&middot;</span>
-        <a href="#research">Research (7)</a>
-        <span class="sep">&middot;</span>
-        <a href="#competitions">Competitions (3)</a>
-        <span class="sep">&middot;</span>
-        <a href="#music">Music (1)</a>
+<!-- MASTHEAD -->
+<header class="masthead" id="top">
+  <div class="wrap">
+    <div class="masthead-grid">
+      <img src="anshveer-bindra.jpg" alt="Portrait of Anshveer Bindra" class="portrait" width="112" height="132">
+      <div>
+        <div class="masthead-kicker">Research &amp; Composition Archive</div>
+        <h1 class="masthead-title">Anshveer Bindra</h1>
+        <div class="masthead-meta">
+          <span>Mumbai, India</span>
+          <span><a href="https://orcid.org/0009-0008-3593-1450" target="_blank" rel="noopener">ORCID 0009-0008-3593-1450</a></span>
+        </div>
+        <p class="masthead-desc">
+          An index of research manuscripts, competition studies, and chamber music across astrophysics, pure mathematics, physics, and modular serialism, with inline PDFs, verified DOIs, and technical derivations.
+        </p>
+        <nav class="masthead-toc" aria-label="Archive sections">
+          <a href="#research" onclick="resetAndJump('research')">Research<span class="toc-count">7</span></a>
+          <a href="#competitions" onclick="resetAndJump('competitions')">Competition Research<span class="toc-count">3</span></a>
+          <a href="#music" onclick="resetAndJump('music')">Music<span class="toc-count">1</span></a>
+        </nav>
       </div>
     </div>
   </div>
 </header>
 
-<!-- ======================================================================
-     STICKY NAVIGATION
-     ====================================================================== -->
-<nav class="filter-nav" aria-label="Archive filters">
-  <div class="wrap nav-row">
-    <div class="filter-links">
+<!-- STICKY NAVIGATION & FILTER BAR -->
+<nav class="site-nav" aria-label="Archive filters">
+  <div class="wrap nav-inner">
+    <div class="filter-group" role="tablist" aria-label="Filter entries">
       <button class="filter-btn active" data-filter="all" onclick="filterArchive('all', this)">All</button>
       <button class="filter-btn" data-filter="research" onclick="filterArchive('research', this)">Research</button>
       <button class="filter-btn" data-filter="competitions" onclick="filterArchive('competitions', this)">Competitions</button>
-      <span class="filter-divider" aria-hidden="true"></span>
+      <span class="filter-sep" aria-hidden="true"></span>
       <button class="filter-btn" data-filter="astrophysics" onclick="filterArchive('astrophysics', this)">Astrophysics</button>
       <button class="filter-btn" data-filter="mathematics" onclick="filterArchive('mathematics', this)">Mathematics</button>
       <button class="filter-btn" data-filter="physics" onclick="filterArchive('physics', this)">Physics</button>
       <button class="filter-btn" data-filter="music" onclick="filterArchive('music', this)">Music</button>
     </div>
-    <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
-      <span id="theme-icon">&#9790;</span><span id="theme-text">Dark</span>
+    <button class="theme-btn" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="theme-label">Dark</span>
     </button>
   </div>
 </nav>
 
 <main class="wrap">
 
-<!-- ======================================================================
+<!-- ========================================================================
      SECTION I: RESEARCH (7 MANUSCRIPTS)
-     ====================================================================== -->
-<section id="research" class="content-section" data-section="research">
-  <div class="section-header">
-    <div class="section-index">7 manuscripts</div>
+     ======================================================================== -->
+<section id="research" class="catalog-section" data-section="research">
+  <div class="catalog-section-head">
     <h2>Research</h2>
-    <p>Original manuscripts, observational reports, and expository treatises in astrophysics, pure mathematics, and theoretical physics.</p>
+    <span class="catalog-section-note">7 Manuscripts &middot; Astrophysics, Mathematics &amp; Physics</span>
   </div>
+  <p class="section-intro">
+    Independent and collaborative papers spanning celestial mechanics, pulsar astrophysics, discrete dynamical systems, infinite series, quantum field theory in curved spacetime, and differential topology.
+  </p>
 
-  <!-- 1. SSP ASTEROID ORBIT -->
-  <article class="entry" data-group="research" data-category="astrophysics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Astrophysics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Astrometry &amp; Celestial Mechanics</span>
-      </div>
-      <span class="entry-date">2024</span>
+  <!-- 1. SSP ASTEROID ORBIT DETERMINATION -->
+  <article class="entry" data-section="research" data-category="astrophysics">
+    <div class="entry-meta">
+      <span class="entry-tag">Astrophysics</span>
+      <span class="entry-sep">/</span>
+      <span>Observational Report</span>
+      <span class="entry-sep">/</span>
+      <span>Summer Science Program, 2024</span>
+      <span class="entry-sep">/</span>
+      <span>MPC W85/W87</span>
     </div>
-
     <h3 class="entry-title">Orbit Determination of Near-Earth Asteroid 2015 GF27 via the Method of Gauss</h3>
-    <p class="entry-authors">Anshveer Bindra, Chloe Leung &amp; Gavin Flajole &middot; <span class="entry-venue">Summer Science Program &middot; MPC W85/W87</span></p>
-
+    <div class="entry-authors">Anshveer Bindra, Chloe Leung, Gavin Flajole</div>
     <p class="entry-abstract">
-      Reconstructing the 3D heliocentric Keplerian orbit of near-Earth asteroid 2015 GF27 from three optical CCD angle snapshots over a 26-day baseline using the Las Cumbres Observatory telescope network. The reconstructed elements match NASA JPL Horizons ephemerides to within 0.13% in ascending node, 1.56% in inclination, and ~2.8% in semi-major axis, demonstrating that line-of-sight observation geometry&mdash;not instrument precision&mdash;governs physical orbital accuracy.
+      Reconstructing the 3D heliocentric Keplerian orbit of near-Earth asteroid 2015 GF27 from three optical CCD angle snapshots over a 26-day baseline using the Las Cumbres Observatory telescope network. The reconstructed elements match NASA JPL Horizons ephemerides to within 0.13% in ascending node, 1.56% in inclination, and ~2.8% in semi-major axis, showing that line-of-sight observation geometry—not instrument precision—governs physical orbital accuracy.
     </p>
-
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/asteroid-2015-GF27.pdf', 'Orbit Determination of Near-Earth Asteroid 2015 GF27')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/asteroid-2015-GF27.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/asteroid-2015-GF27.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-asteroid')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-asteroid')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/asteroid-2015-GF27.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/asteroid-2015-GF27.pdf" download>Download</a>
     </div>
 
-    <details class="derivation" id="deriv-asteroid">
-      <summary><span>Derivation, Orbital Elements &amp; Methodology</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, ephemeris comparison &amp; derivation</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
         <h4>Orbital Reconstruction from Angular Astrometry</h4>
         <p>
-          Tracking Near-Earth Asteroids (NEAs) is fundamental to planetary defense and hazard assessment. When an asteroid is faint and rapidly drifting across the sky, astronomers only record 2D topocentric angular coordinates (right ascension $\alpha$ and declination $\delta$) from a telescope, with no direct distance measurement. How accurately can one reconstruct the full six Keplerian orbital elements of the body around the Sun using only three optical snapshots taken over 26 days?
-        </p>
-
-        <h4>The Method of Gauss and Iterative Orbit Determination</h4>
-        <p>
-          We acquired and reduced raw FITS charge-coupled device (CCD) images using Las Cumbres Observatory (LCO) telescopes located in Chile, Hawaii, and Texas. After performing astrometric calibration against 20 reference stars per exposure to establish plate constants, we implemented the Method of Gauss (1801) for initial orbit determination in Python.
+          Tracking Near-Earth Asteroids (NEAs) relies on 2D topocentric angular coordinates (right ascension $\alpha$ and declination $\delta$) with no direct distance measurement. We acquired and reduced raw FITS CCD images from Las Cumbres Observatory (LCO) 0.4m telescopes in Chile, Hawaii, and Texas (MPC W85/W87), calibrating each exposure against 20 reference stars to establish plate constants.
         </p>
         <p>
-          Because the asteroid's heliocentric position vectors $\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3$ lie in a single orbital plane, the middle vector can be expressed as a linear combination of the outer two: $\mathbf{r}_2 = a_1 \mathbf{r}_1 + a_3 \mathbf{r}_3$. Using Kepler's second law (conservation of areal velocity), the triangular areas ratio is iteratively refined with fourth-order Taylor series in Gaussian time intervals $\tau = k(t - t_2)$ until convergence to $10^{-10}\text{ AU}$. Random observational centroid noise was propagated through 1,000 Monte Carlo trials.
+          Implementing the Method of Gauss (1801) in Python, we express the middle heliocentric position vector as a linear combination of the outer two: $\mathbf{r}_2 = a_1 \mathbf{r}_1 + a_3 \mathbf{r}_3$. Using Kepler's second law, the triangular area ratios are iteratively refined with fourth-order Taylor series in Gaussian time intervals $\tau = k(t - t_2)$ until convergence to $10^{-10}\text{ AU}$. Random centroid noise was propagated through 1,000 Monte Carlo trials.
         </p>
 
-        <div class="equation-box">
-          <div class="equation-label">Iterative 4th-Order Gauss f and g Series</div>
-          <div class="equation-display">
+        <div class="eq-block">
+          <div class="eq-label">Iterative 4th-Order Gauss $f$ and $g$ Series</div>
+          <div class="eq-display">
             $$\mathbf{r}(\tau) = f(\tau)\,\mathbf{r}_2 + g(\tau)\,\dot{\mathbf{r}}_2$$
             $$f(\tau) = 1 - \frac{\mu}{2r_2^3}\tau^2 + \dots, \qquad g(\tau) = \tau - \frac{\mu}{6r_2^3}\tau^3 + \dots$$
           </div>
-          <div class="equation-explanation">
-            <strong>Symbol Key:</strong> $\tau = k(t - t_2)$ is the Gaussian time interval ($k$ is the Gaussian gravitational constant), $\mu = 1$ in canonical solar units, and $r_2 = \|\mathbf{r}_2\|$ is the asteroid's heliocentric distance at the second observation.
+          <div class="eq-note">
+            $\tau = k(t - t_2)$ is the Gaussian time interval ($k$ is the Gaussian gravitational constant), $\mu = 1$ in canonical solar units, and $r_2 = \|\mathbf{r}_2\|$ is the heliocentric distance at the second epoch.
           </div>
         </div>
 
-        <h4>Keplerian Elements and JPL Horizons Validation</h4>
-        <div class="table-scroll">
-          <table class="data-table">
+        <h4>Keplerian Elements vs. NASA JPL Horizons</h4>
+        <div class="table-wrap">
+          <table class="catalog-table">
             <thead>
               <tr>
                 <th>Orbital Element</th>
                 <th>Computed Result</th>
-                <th>NASA JPL Horizons</th>
+                <th>JPL Horizons</th>
                 <th>Difference</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Semi-major axis ($a$)</td>
-                <td>$2.2932\text{ AU}$</td>
-                <td>$2.3610\text{ AU}$</td>
-                <td>$2.87\%$</td>
-              </tr>
-              <tr>
-                <td>Eccentricity ($e$)</td>
-                <td>$0.4436$</td>
-                <td>$0.4565$</td>
-                <td>$2.82\%$</td>
-              </tr>
-              <tr>
-                <td>Inclination ($i$)</td>
-                <td>$9.978^\circ$</td>
-                <td>$10.136^\circ$</td>
-                <td><strong>1.56%</strong></td>
-              </tr>
-              <tr>
-                <td>Longitude of ascending node ($\Omega$)</td>
-                <td>$231.708^\circ$</td>
-                <td>$231.401^\circ$</td>
-                <td><strong>0.13%</strong></td>
-              </tr>
-              <tr>
-                <td>Argument of periapsis ($\omega$)</td>
-                <td>$46.348^\circ$</td>
-                <td>$47.143^\circ$</td>
-                <td>$1.69\%$</td>
-              </tr>
-              <tr>
-                <td>Mean anomaly ($M$)</td>
-                <td>$1.502^\circ$</td>
-                <td>$1.287^\circ$</td>
-                <td>$16.71\%$</td>
-              </tr>
+              <tr><td>Semi-major axis ($a$)</td><td>$2.2932\text{ AU}$</td><td>$2.3610\text{ AU}$</td><td>$2.87\%$</td></tr>
+              <tr><td>Eccentricity ($e$)</td><td>$0.4436$</td><td>$0.4565$</td><td>$2.82\%$</td></tr>
+              <tr><td>Inclination ($i$)</td><td>$9.978^\circ$</td><td>$10.136^\circ$</td><td><strong>1.56%</strong></td></tr>
+              <tr><td>Ascending node ($\Omega$)</td><td>$231.708^\circ$</td><td>$231.401^\circ$</td><td><strong>0.13%</strong></td></tr>
+              <tr><td>Argument of periapsis ($\omega$)</td><td>$46.348^\circ$</td><td>$47.143^\circ$</td><td>$1.69\%$</td></tr>
+              <tr><td>Mean anomaly ($M$)</td><td>$1.502^\circ$</td><td>$1.287^\circ$</td><td>$16.71\%$</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h4>Geometric Conditioning and Observational Uncertainty</h4>
+        <h4>Geometric Conditioning and Uncertainty</h4>
         <p>
-          The Monte Carlo uncertainty resulting from astrometric centroid noise was tiny (for example, $\pm 0.005\text{ AU}$ in the semi-major axis)&mdash;far smaller than the gap to NASA JPL Horizons. This discrepancy demonstrates an essential physical principle: high observational precision does not guarantee accuracy.
-        </p>
-        <p>
-          The errors are systematic: the classical Method of Gauss assumes an idealized two-body Keplerian problem, neglecting planetary gravitational perturbations from Jupiter and Earth. Furthermore, because asteroid 2015 GF27 has a shallow inclination ($i \approx 10^\circ$), the out-of-plane signal is small, which mathematically amplifies the sensitivity of the node and periapsis to minor observational errors. The mean anomaly error then compounds from the slight offset in semi-major axis through Kepler's equation.
+          Monte Carlo centroid uncertainty was tiny (e.g. $\pm 0.005\text{ AU}$ in semi-major axis)—far smaller than the offset from JPL Horizons. The gap is systematic: the classical two-body Method of Gauss omits planetary perturbations from Jupiter and Earth, and the asteroid's shallow inclination ($i \approx 10^\circ$) amplifies sensitivity of the node and periapsis to minor observational errors. The mean anomaly offset compounds from the semi-major axis error via Kepler's equation.
         </p>
       </div>
     </details>
+
+    <div id="viewer-asteroid" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Orbit Determination of Asteroid 2015 GF27 &middot; Bindra, Leung, Flajole</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/asteroid-2015-GF27.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-asteroid')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/asteroid-2015-GF27.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/asteroid-2015-GF27.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
-  <!-- PULSAR DEMOGRAPHICS SERIES NOTE -->
-  <div class="series-note" data-group="research" data-category="astrophysics">
-    <div class="series-note-label">Astrophysics Series &middot; Parts I &amp; II</div>
-    <h3 class="series-note-title">The Pulsar Demographics Series</h3>
-    <p>
-      A two-part investigation into neutron star birth periods, magnetic field decay, and catalog equilibria. Part I establishes rapid birth periods ($P_0 \sim 0.048\text{ s}$) via a variational continuity inversion; Part II explains why observational surveys peak at $0.6\text{ s}$ through residence-time slowdown and reconstructs the unseen Milky Way population.
-    </p>
+  <!-- 2 & 3. PULSAR DEMOGRAPHICS SERIES -->
+  <div class="series-group" data-section="research" data-category="astrophysics">
+    <div class="series-header">
+      <div class="series-label">Two-Part Series &middot; Astrophysics</div>
+      <h3 class="series-title">The Pulsar Demographics Series</h3>
+      <p class="series-desc">
+        A two-part investigation of neutron star birth periods, magnetic field decay, and catalog equilibria. Part I derives rapid birth periods ($P_0 \sim 0.048\text{ s}$) via a variational continuity inversion; Part II explains why observational surveys peak at $0.6\text{ s}$ through residence-time slowdown and reconstructs the Galactic population.
+      </p>
+    </div>
+
+    <!-- 2. PULSAR PAPER I -->
+    <article class="entry" data-section="research" data-category="astrophysics">
+      <div class="entry-meta">
+        <span class="entry-tag">Astrophysics</span>
+        <span class="entry-sep">/</span>
+        <span>Part I of II</span>
+        <span class="entry-sep">/</span>
+        <span>Inverse Problems</span>
+        <span class="entry-sep">/</span>
+        <span>2026</span>
+      </div>
+      <h3 class="entry-title">A Weak-Form 2D Continuity Inversion for Pulsar Birth Demographics</h3>
+      <div class="entry-authors">Anshveer Bindra, Tanish Kulkarni</div>
+      <p class="entry-abstract">
+        Resolving the 45-year controversy over neutron star birth periods by treating the 2,356 pulsars of the ATNF catalogue as a continuous fluid in phase space. Formulating a variational weak-form inversion integrated against smooth Sobolev test functions transfers spatial derivatives off noisy survey histograms, finding that Galactic pulsars are born spinning rapidly ($P_0 \sim 0.048\text{ s}$) with fewer than 0.57% born at slow periods.
+      </p>
+      <div class="entry-actions">
+        <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-pulsar-1')">
+          <span>Read inline</span><span class="action-caret">&darr;</span>
+        </button>
+        <a class="action-link" href="papers/weak-form-inversion.pdf" target="_blank" rel="noopener">Open PDF</a>
+        <a class="action-link" href="papers/weak-form-inversion.pdf" download>Download</a>
+      </div>
+
+      <details class="analysis-drawer">
+        <summary>
+          <span>Technical notes, weak-form inversion &amp; validation</span>
+          <span class="summary-indicator"></span>
+        </summary>
+        <div class="analysis-body">
+          <h4>Fast vs. Slow Birth Injection</h4>
+          <p>
+            Core-collapse supernova theory predicts rapidly spinning newborn neutron stars ($P \sim 0.01\text{–}0.05\text{ s}$), yet Vivekanand &amp; Narayan (1981) argued that 40%–75% of pulsars enter the population as slow births at $0.40\text{–}0.85\text{ s}$. Settling this from survey catalogues is hindered by dipole spin-down scaling as $\dot{P} \propto B^2/P$ (spanning six orders of magnitude) and severe observational selection effects.
+          </p>
+
+          <div class="eq-block">
+            <div class="eq-label">Weak-Form Phase-Space Continuity Inversion</div>
+            <div class="eq-display">
+              $$\nabla \cdot (\mathbf{v}f) + \Lambda f = S$$
+              $$\iint \Big[ \mathbf{v}f \cdot \nabla\phi - \Lambda f \phi + S\phi \Big] \,d(\log P)\,d(\log B) = 0$$
+            </div>
+            <div class="eq-note">
+              $\mathbf{v} = (\dot{P}, \dot{B})$ is the deterministic drift vector, $f(P,B)$ is phase-space density, $\Lambda$ is the death/cutoff rate, $S$ is the birth distribution, and $\phi$ is a smooth Sobolev test function.
+            </div>
+          </div>
+
+          <p>
+            Direct numerical differentiation of noisy binned histograms diverges catastrophically. Integrating by parts against smooth test functions transfers derivatives onto $\phi$, while visibility selection is calibrated strictly outside the contested slow window ($0.40\text{–}0.85\text{ s}$).
+          </p>
+
+          <h4>Independent Physical Bounds</h4>
+          <p>
+            Applied to 2,356 isolated ATNF pulsars, the inversion yields <strong>0.57% slow births</strong> (formal upper bound 9.03% across crustal field-decay timescales), excluding the classical 40%–75% hypothesis. Four selection-independent tests agree:
+          </p>
+          <ul>
+            <li><strong>Supernova Remnant Census:</strong> Constrains slow births to $\le 22\%$.</li>
+            <li><strong>Scale-Height Kinematic Clock:</strong> Vertical drift from the Galactic plane bounds slow births to $\le 17\%$ ($2.6\sigma$ tension with 50% slow birth).</li>
+            <li><strong>Local Solar Cylinders ($d \le 1.5\text{ kpc}$):</strong> Bounds slow births to $4\%\text{–}9\%$.</li>
+            <li><strong>High-Field Conservation Bound:</strong> Restricts slow births to $\le 23\%$.</li>
+          </ul>
+
+          <details class="sub-drawer">
+            <summary>Synthetic validation &amp; resolution limits</summary>
+            <p>
+              Across 100 synthetic catalogues of 2,356 pulsars with fast, Gaussian, and bimodal injection profiles, the inversion recovered the underlying distribution to within 0.06 dex in $\log P$, with an effective resolution of 0.29 dex inside the slow window. Slow-birth fractions below 25%–30% fall below current observational sensitivity and await instruments such as the Square Kilometre Array.
+            </p>
+          </details>
+        </div>
+      </details>
+
+      <div id="viewer-pulsar-1" class="inline-viewer">
+        <div class="viewer-bar">
+          <span>A Weak-Form 2D Continuity Inversion for Pulsar Birth Demographics &middot; Bindra &amp; Kulkarni</span>
+          <div class="viewer-bar-actions">
+            <a href="papers/weak-form-inversion.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+            <button class="viewer-close" type="button" onclick="toggleViewer('viewer-pulsar-1')">Close &times;</button>
+          </div>
+        </div>
+        <object data="papers/weak-form-inversion.pdf" type="application/pdf">
+          <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/weak-form-inversion.pdf">Download PDF</a>.</p>
+        </object>
+      </div>
+    </article>
+
+    <!-- 3. PULSAR PAPER II -->
+    <article class="entry" data-section="research" data-category="astrophysics">
+      <div class="entry-meta">
+        <span class="entry-tag">Astrophysics</span>
+        <span class="entry-sep">/</span>
+        <span>Part II of II</span>
+        <span class="entry-sep">/</span>
+        <span>Population Synthesis</span>
+        <span class="entry-sep">/</span>
+        <span>2026</span>
+      </div>
+      <h3 class="entry-title">The Intrinsic Equilibrium Demographic Distribution of Galactic Pulsars</h3>
+      <div class="entry-authors">Anshveer Bindra, Tanish Kulkarni</div>
+      <p class="entry-abstract">
+        Resolving why observational radio surveys peak at mature spin periods ($0.62\text{ s}$) despite rapid birth injection at $0.048\text{ s}$. Because spin-down residence times scale as $\tau_{\rm res} \propto P^2/B^2$, pulsars linger $10^5$ times longer at mature periods. Forward 2D kinematic transport reconstructs the Milky Way population of $(0.82 \pm 0.27) \times 10^5$ active pulsars and forecasts upcoming SKA and FAST discovery medians.
+      </p>
+      <div class="entry-actions">
+        <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-pulsar-2')">
+          <span>Read inline</span><span class="action-caret">&darr;</span>
+        </button>
+        <a class="action-link" href="papers/pulsar-demographics.pdf" target="_blank" rel="noopener">Open PDF</a>
+        <a class="action-link" href="papers/pulsar-demographics.pdf" download>Download</a>
+      </div>
+
+      <details class="analysis-drawer">
+        <summary>
+          <span>Technical notes, kinematic transport &amp; survey forecasts</span>
+          <span class="summary-indicator"></span>
+        </summary>
+        <div class="analysis-body">
+          <h4>Residence-Time Slowdown</h4>
+          <p>
+            The timed ATNF catalogue of 2,356 pulsars samples roughly 3% of the active Galaxy. A newborn pulsar crosses the fast regime in ~270 years, yet takes ~23 million years to traverse $0.5\text{–}3\text{ s}$—a factor of $10^5$. Consequently, pulsars spend roughly 71% of their radiating lifetimes at slower periods. We evolve the birth distribution forward under dipole braking ($n=3$), crustal ohmic field decay, and death-valley switchoff, validating the analytic solution against a 100,000-star Fortran Monte Carlo simulation evolved over 100 Myr ($W_1 = 0.028\text{ dex}$ agreement).
+          </p>
+
+          <div class="eq-block">
+            <div class="eq-label">Steady-State Demographic Transport</div>
+            <div class="eq-display">
+              $$\partial_x(v_x f) + \partial_y(v_y f) + \Lambda f = S$$
+              $$v_x \propto B^2 P^{-(n-1)}, \qquad \tau_{\rm res} \propto \frac{P^2}{B^2}$$
+            </div>
+            <div class="eq-note">
+              $x = \log P$, $y = \log B$, $v_x$ is magnetic dipole braking drift, $v_y$ is crustal ohmic decay, and $\tau_{\rm res}$ is the residence timescale per decade of spin period.
+            </div>
+          </div>
+
+          <ul>
+            <li><strong>True Population Peak:</strong> $1.61\text{ s}$ (median $1.38\text{ s}$), reproducing the observed $0.62\text{ s}$ catalogue peak once beaming and luminosity thresholds apply ($W_1 = 0.037\text{ dex}$).</li>
+            <li><strong>Milky Way Inventory:</strong> $(0.82 \pm 0.27) \times 10^5$ active radio pulsars and roughly $1.1 \times 10^8$ dead remnants.</li>
+            <li><strong>Blind Kinematic Test:</strong> Ballistic drift away from the Galactic disc matches high-latitude pulsars without parameter tuning ($W_1 = 0.031\text{ dex}$, KS $p = 0.199$).</li>
+            <li><strong>Survey Forecasts:</strong> Discovery medians of $0.83\text{ s}$ for FAST and $1.03\text{ s}$ for SKA1-Mid.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div id="viewer-pulsar-2" class="inline-viewer">
+        <div class="viewer-bar">
+          <span>The Intrinsic Equilibrium Demographic Distribution of Galactic Pulsars &middot; Bindra &amp; Kulkarni</span>
+          <div class="viewer-bar-actions">
+            <a href="papers/pulsar-demographics.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+            <button class="viewer-close" type="button" onclick="toggleViewer('viewer-pulsar-2')">Close &times;</button>
+          </div>
+        </div>
+        <object data="papers/pulsar-demographics.pdf" type="application/pdf">
+          <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/pulsar-demographics.pdf">Download PDF</a>.</p>
+        </object>
+      </div>
+    </article>
   </div>
 
-  <!-- 2. PULSAR PAPER I -->
-  <article class="entry" data-group="research" data-category="astrophysics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Astrophysics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Part I of II &middot; Electrodynamics &amp; Inverse Problems</span>
-      </div>
-      <span class="entry-date">2026</span>
+  <!-- 4. DIGIT-SUBTRACTION DYNAMICS (ACCEPTED AT INTEGERS) -->
+  <article class="entry" data-section="research" data-category="mathematics">
+    <div class="entry-meta">
+      <span class="entry-tag">Mathematics</span>
+      <span class="entry-sep">/</span>
+      <span class="entry-status">Accepted at <em>Integers</em> 26 (2026), to appear</span>
+      <span class="entry-sep">/</span>
+      <span>Discrete Dynamical Systems</span>
     </div>
-
-    <h3 class="entry-title">A Weak-Form 2D Continuity Inversion for Pulsar Birth Demographics</h3>
-    <p class="entry-authors">Anshveer Bindra &amp; Tanish Kulkarni</p>
-
-    <p class="entry-abstract">
-      Resolving the 45-year controversy over neutron star birth periods by treating the 2,356 pulsars of the ATNF catalogue as a continuous fluid in phase space. Formulating a variational weak-form inversion integrated against smooth Sobolev test functions transfers spatial derivatives off noisy survey histograms, decisively proving that Galactic pulsars are born spinning rapidly ($P_0 \sim 0.048\text{ s}$) with fewer than 0.57% born at slow periods.
-    </p>
-
-    <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/weak-form-inversion.pdf', 'A Weak-Form 2D Continuity Inversion for Pulsar Birth Demographics')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/weak-form-inversion.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/weak-form-inversion.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-pulsar-1')">View Derivation &amp; Data &darr;</button>
-    </div>
-
-    <details class="derivation" id="deriv-pulsar-1">
-      <summary><span>Derivation, Physical Tests &amp; Methodology</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>The 45-Year Controversy: Fast vs. Slow Injection</h4>
-        <p>
-          Are neutron stars born spinning fast, or are many born slow? Standard core-collapse supernova theory predicts that newly formed neutron stars should be born spinning rapidly, with periods of tens of milliseconds ($P \sim 0.01 - 0.05\text{ s}$), due to conservation of angular momentum during stellar collapse. However, in 1981, Vivekanand and Narayan published an influential argument concluding that 40% to 75% of pulsars enter the population as &ldquo;slow births&rdquo; at periods of 0.40 to 0.85 s.
-        </p>
-        <p>
-          Settling this question from telescope catalogues has proved notoriously difficult for two reasons: a pulsar's spin-down deceleration scales with its magnetic field as $\dot{P} \propto B^2/P$ (meaning deceleration varies by six orders of magnitude across the population), and radio telescope surveys suffer from severe, poorly constrained observational selection effects.
-        </p>
-
-        <h4>Weak-Form Continuity Inversion in Phase Space</h4>
-        <p>
-          Pulsars do not jump discontinuously; they drift deterministically through the period-magnetic field $(P, B)$ plane. Consequently, their birth injection rate $S(P,B)$ must satisfy a two-dimensional continuity equation:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Weak-Form Phase-Space Continuity Inversion</div>
-          <div class="equation-display">
-            $$\nabla \cdot (\mathbf{v}f) + \Lambda f = S$$
-            $$\iint \Big[ \mathbf{v}f \cdot \nabla\phi - \Lambda f \phi + S\phi \Big] \,d(\log P)\,d(\log B) = 0$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Symbol Key:</strong> $\mathbf{v} = (\dot{P}, \dot{B})$ is the deterministic kinematic drift vector, $f(P,B)$ is the true phase-space density, $\Lambda$ is the death/luminosity cutoff rate, $S$ is the birth distribution to be recovered, and $\phi$ is an infinitely differentiable test function.
-          </div>
-        </div>
-        <p>
-          Taking numerical derivatives of noisy, bin-counted observational histograms creates catastrophic numerical divergence. We resolved this by formulating the continuity equation in <strong>weak form</strong>: multiplying by smooth Sobolev test functions $\phi$ and integrating by parts transfers all spatial derivatives off the noisy catalogue data and onto the smooth test function. Crucially, telescope visibility selection was calibrated <em>strictly outside</em> the contested slow-birth window ($0.40 - 0.85\text{ s}$), eliminating any possibility of circular reasoning.
-        </p>
-
-        <h4>Demographic Reconstruction and Catalog Alignment</h4>
-        <p>
-          Applied to 2,356 isolated pulsars from the ATNF catalogue, the inversion demonstrates that <strong>only 0.57% of pulsars are born slow</strong> (with a formal upper bound of at most 9.03% across all physical crustal field-decay timescales). The classical 40%&ndash;75% slow-birth hypothesis is decisively excluded. Four independent physical tests that do not depend on the fitted visibility function confirm this conclusion:
-        </p>
-        <ul>
-          <li><strong>Supernova Remnant Census:</strong> Associating young pulsars directly with known supernova remnants constrains slow births to $\le 22\%$.</li>
-          <li><strong>Scale-Height Kinematic Clock:</strong> Measuring vertical drift away from the Galactic plane over time bounds slow births to $\le 17\%$ ($2.6\sigma$ tension with the 50% slow-birth hypothesis).</li>
-          <li><strong>Volume-Complete Solar Cylinders:</strong> A local neighborhood census ($d \le 1.5\text{ kpc}$) bounds slow births to $4\% - 9\%$.</li>
-          <li><strong>High-Field Conservation Bound:</strong> Restricts slow births to $\le 23\%$.</li>
-        </ul>
-
-        <details class="technical-notes">
-          <summary>Synthetic Validation &amp; Resolution Boundaries</summary>
-          <div class="technical-body">
-            <p>Across 100 synthetic catalogues of 2,356 pulsars with known fast, Gaussian, and bimodal injection profiles, the weak-form inversion recovered the underlying distribution to within 0.06 dex in $\log P$, with an effective resolution of 0.29 dex inside the slow window. Slow-birth fractions below 25%&ndash;30% fall below current observational sensitivity and require next-generation instruments (such as the Square Kilometre Array) to constrain further.</p>
-          </div>
-        </details>
-      </div>
-    </details>
-  </article>
-
-  <!-- 3. PULSAR PAPER II -->
-  <article class="entry" data-group="research" data-category="astrophysics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Astrophysics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Part II of II &middot; Population Synthesis &amp; Transport</span>
-      </div>
-      <span class="entry-date">2026</span>
-    </div>
-
-    <h3 class="entry-title">The Intrinsic Equilibrium Demographic Distribution of Galactic Pulsars</h3>
-    <p class="entry-authors">Anshveer Bindra &amp; Tanish Kulkarni</p>
-
-    <p class="entry-abstract">
-      Resolving why observational radio surveys peak at mature spin periods ($0.62\text{ s}$) despite rapid birth injection at $0.048\text{ s}$. Because spin-down residence times scale as $\tau_{\rm res} \propto P^2/B^2$, pulsars linger $10^5$ times longer at mature periods. Forward 2D kinematic transport reconstructs the entire Milky Way population of $(0.82 \pm 0.27) \times 10^5$ active pulsars, accurately forecasting upcoming SKA and FAST discovery medians.
-    </p>
-
-    <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/pulsar-demographics.pdf', 'The Intrinsic Equilibrium Demographic Distribution of Galactic Pulsars')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/pulsar-demographics.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/pulsar-demographics.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-pulsar-2')">View Derivation &amp; Data &darr;</button>
-    </div>
-
-    <details class="derivation" id="deriv-pulsar-2">
-      <summary><span>Derivation, Transport Model &amp; Galactic Census</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>The 0.6-Second Peak and Residence-Time Slowdown</h4>
-        <p>
-          Paper I proves that pulsars are born spinning rapidly, with birth injection peaking near 48 ms. Why, then, does the observed astronomical catalogue peak near 0.6 s? The timed catalogue of 2,356 pulsars represents roughly 3% of the active Galaxy. What is the true, intrinsic demographic distribution of the entire Milky Way, and what does the unseen population look like?
-        </p>
-
-        <h4>Phase-Space Transport and Kinematic Selection Modeling</h4>
-        <p>
-          The apparent contradiction is resolved by <strong>residence time</strong> (the &ldquo;traffic jam&rdquo; effect of stellar spin-down). A pulsar's residence time per logarithmic period decade scales as $\tau_{\rm res} \propto P^2/B^2$.
-        </p>
-        <p>
-          A newborn pulsar flashes across the fast regime in roughly 270 years, but takes approximately 23 million years to traverse the mature period range of 0.5 to 3 s&mdash;a slowdown factor of $\mathbf{10^5}$. Consequently, pulsars spend roughly 71% of their active radiating lifetimes lingering at slower periods. We evolved the birth distribution forward in time under magnetic dipole braking, crustal ohmic field decay, and death-valley switchoff, solving the 2D steady-state transport equation analytically and validating it against an independent 100,000-star Fortran Monte Carlo simulation evolved over 100 Myr ($W_1 = 0.028\text{ dex}$ agreement).
-        </p>
-
-        <div class="equation-box">
-          <div class="equation-label">Steady-State Demographic Transport</div>
-          <div class="equation-display">
-            $$\partial_x(v_x f) + \partial_y(v_y f) + \Lambda f = S$$
-            $$v_x \propto B^2 P^{-(n-1)}, \qquad \tau_{\rm res} \propto \frac{P^2}{B^2}$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Symbol Key:</strong> $x = \log P$, $y = \log B$, $v_x$ is magnetic dipole braking drift, $v_y$ is crustal ohmic decay, and $\tau_{\rm res}$ is the residence timescale per decade of spin period.
-          </div>
-        </div>
-
-        <h4>The True Galactic Census and Scale-Height Invariants</h4>
-        <ul>
-          <li><strong>True Population Peak:</strong> The actual Galactic population peaks at <strong>$1.61\text{ s}$</strong> (median $1.38\text{ s}$), reproducing the observed $0.62\text{ s}$ catalogue peak once telescope beaming and luminosity thresholds are applied ($W_1 = 0.037\text{ dex}$). No slow injection is required.</li>
-          <li><strong>Milky Way Inventory:</strong> The Galaxy contains $(0.82 \pm 0.27) \times 10^5$ active radio pulsars and roughly $1.1 \times 10^8$ dead remnants.</li>
-          <li><strong>Blind Kinematic Test:</strong> Ballistic drift away from the Galactic disc correctly predicts high-latitude pulsars without parameter tuning ($W_1 = 0.031\text{ dex}$, Kolmogorov-Smirnov $p = 0.199$).</li>
-          <li><strong>Survey Forecasts:</strong> Predicts discovery medians will shift to $0.83\text{ s}$ for FAST and $1.03\text{ s}$ for SKA1-Mid.</li>
-        </ul>
-      </div>
-    </details>
-  </article>
-
-  <!-- 4. DIGIT-SUBTRACTION DYNAMICS (ACCEPTED AT INTEGERS 26) -->
-  <article class="entry" data-group="research" data-category="mathematics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Mathematics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-status">Accepted &middot; Integers 26</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Discrete Dynamical Systems</span>
-      </div>
-      <span class="entry-date">2026</span>
-    </div>
-
     <h3 class="entry-title">The Single-Generator Theory of Cycle-Decomposed Digit-Subtraction Dynamics</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">Accepted, Integers 26 (2026), to appear</span></p>
-
+    <div class="entry-authors">Anshveer Bindra</div>
     <p class="entry-abstract">
-      For a base $B \ge 2$, digit length $k$, and permutation $\pi \in S_k$, we study a digit-subtraction map $F_\pi$ that acts independently along the disjoint cycles of $\pi$, extending Kaprekar's 1949 digit-subtraction routine into an exact algebraic framework. We prove that the global map decomposes as a direct product of local maps $g_t$, and that each local map is semiconjugate to multiplication by $c = (B - 1)B^{t-1}$ on the sign-classes modulo $B^t - 1$. Writing $B^t - 1 = N_1 N_2$, where every prime divisor of $N_1$ divides $B - 1$ and $\gcd(N_2, B - 1) = 1$, we determine the exact number of periodic points $(N_2 + 1)/2$, their individual periods, the least common multiple of their orbit lengths, and the transient bound $a_0 \le \iota \le a_0 + 1$. We also characterize total collapse and derive a closed formula for the eventual rank for every cycle type. In the two-cycle case, the rank is $(\operatorname{odd}(B + 1) + 1)/2$, yielding OEIS A003602.
+      For a base $B \ge 2$, digit length $k$, and permutation $\pi \in S_k$, we study a digit-subtraction map $F_\pi$ that acts independently along the disjoint cycles of $\pi$, generalizing Kaprekar's 1949 sort-and-subtract routines to a fixed generator. We prove that $F_\pi$ decomposes as a direct product of local maps $g_t$, and that each local map is semiconjugate to multiplication by $c = (B - 1)B^{t-1}$ on the sign-classes modulo $B^t - 1$. Writing $B^t - 1 = N_1 N_2$ with every prime divisor of $N_1$ dividing $B - 1$ and $\gcd(N_2, B - 1) = 1$, we determine the exact number of periodic points, their individual periods, the least common multiple $P_*$ of their orbit lengths, and the transient bound. We also characterize total collapse and derive a closed formula for the eventual rank for every cycle type; in the two-cycle case, the rank is $(\mathrm{odd}(B+1)+1)/2$, yielding OEIS A003602.
     </p>
-
+    <div class="entry-doi">
+      DOI: <a href="https://doi.org/10.5281/zenodo.22100467" target="_blank" rel="noopener">10.5281/zenodo.22100467</a> (preprint record; journal publication pending)
+    </div>
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/digit-subtraction.pdf', 'The Single-Generator Theory of Cycle-Decomposed Digit-Subtraction Dynamics')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/digit-subtraction.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/digit-subtraction.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-doi" href="https://doi.org/10.5281/zenodo.22100467" target="_blank" rel="noopener">doi:10.5281/zenodo.22100467</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-digit')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-digit')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/digit-subtraction.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/digit-subtraction.pdf" download>Download</a>
+      <a class="action-link" href="https://doi.org/10.5281/zenodo.22100467" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
 
-    <details class="derivation" id="deriv-digit">
-      <summary><span>Main Theorems, Kaprekar Connection &amp; Worked Instances</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>The Kaprekar Heritage: From 6174 to Single-Generator Dynamics</h4>
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, theorems &amp; worked instances</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>From Kaprekar's 6174 to Cyclewise Single-Generator Maps</h4>
         <p>
-          Iterated digit-rearrangement-and-subtraction maps trace back to D.&nbsp;R. Kaprekar's 1949 discovery that sorting the digits of a four-digit base-ten numeral into descending and ascending order and subtracting sends every non-repdigit to the fixed point 6174 within seven steps. Because classical Kaprekar routines sort digits dynamically at each step, the permutation depends nonlinearly on the state itself. Here, a fixed generator $\pi \in S_k$ in canonical cycle form acts independently on each disjoint cycle $\pi_i = (a_1 a_2 \cdots a_{t_i})$:
+          Classical Kaprekar routines $T_{b,n}(x) = \mathrm{sort}_{\mathrm{desc}}(x) - \mathrm{sort}_{\mathrm{asc}}(x)$ apply state-dependent sorting at every step. Here, fixing a single permutation $\pi \in S_k$ in canonical cycle form, each cycle $\pi_i = (a_1 a_2 \cdots a_{t_i})$ acts independently: read the local $t_i$-digit number $x_i$, apply cyclic right-rotation $\rho_{t_i}(x_i)$, compute $g_{t_i}(x_i) = |x_i - \rho_{t_i}(x_i)|$ with leading zeros retained, and scatter the resulting digits back to positions $a_1, \dots, a_{t_i}$.
         </p>
-        <ol>
-          <li><strong>Read:</strong> Form the local $t_i$-digit base-$B$ number $x_i$ from positions $a_1, \dots, a_{t_i}$.</li>
-          <li><strong>Rotate:</strong> Form $\rho_{t_i}(x_i)$, the cyclic right-rotation of $x_i$ (moving the last digit to the front).</li>
-          <li><strong>Subtract:</strong> Compute $g_{t_i}(x_i) = |x_i - \rho_{t_i}(x_i)|$, retaining leading zeros.</li>
-          <li><strong>Scatter:</strong> Write each resulting digit back to the original position $a_j$.</li>
-        </ol>
+        <p>
+          By <strong>Theorem 1</strong>, $F_\pi$ is the direct product of the local maps $g_{t_i}$, so the eventual period of any digit vector is $\ell_\pi(d) = \mathrm{lcm}(\ell_1(x_1), \dots, \ell_m(x_m))$ (<strong>Theorem 2</strong>). The divisibility invariant $(B - 1) \mid F_\pi(x)$ holds universally (<strong>Proposition 2</strong>).
+        </p>
 
-        <h4>Two-Cycle Case: Exact Recovery of the Spread Map &amp; OEIS A003602</h4>
-        <p>
-          For $t = 2$, writing a local pair as $x = Bq + c$ with spread $m = |q - c|$, cyclic rotation swaps the two digits ($\rho_2(x) = Bc + q$), recovering the classical two-digit Kaprekar subtraction:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Lemma 3, Theorem 5 &amp; Theorem 6 &middot; Spread Map &amp; OEIS A003602</div>
-          <div class="equation-display">
-            $$g_2(x) = (B - 1)m = (m - 1)B + (B - m)$$
-            $$\beta(m) = |2m - (B + 1)| \quad (m \ge 1), \qquad \beta(0) = 0$$
-            $$f(B + 1) = \frac{u_0 + 1}{2} = \frac{\operatorname{odd}(B + 1) + 1}{2} = a(B + 1)$$
+        <h4>Linearization on Sign-Classes &amp; Coprime Splitting</h4>
+        <div class="eq-block">
+          <div class="eq-label">Semiconjugacy (Theorem 3 &amp; Lemma 4) &amp; Periodic Structure (Theorems 8–13)</div>
+          <div class="eq-display">
+            $$g_t(v) \equiv \pm c v \pmod{N}, \qquad N = B^t - 1 = N_1 N_2, \quad c = (B - 1)B^{t-1}$$
+            $$|\mathrm{Per}(g_t)| = \frac{N_2 + 1}{2}, \qquad P_* = \mathrm{ord}_{(\mathbb{Z}/N_2\mathbb{Z})^\times / \{\pm 1\}}(c) = \min\{j \ge 1 : c^j \equiv \pm 1 \pmod{N_2}\}$$
           </div>
-          <div class="equation-explanation">
-            <strong>Sharp Transient &amp; Identification:</strong> Writing $B + 1 = 2^s u_0$ with $u_0$ odd, every starting spread reaches the invariant attractor $E(B) = \{0\} \cup \{2^s u : u \text{ odd}, 1 \le u \le u_0 - 2\}$ within $s + 1$ steps (sharp over all $B \ge 2$). The eventual rank identically equals Kimberling's paraphrase of the binary number system, OEIS A003602.
+          <div class="eq-note">
+            Every prime divisor of $N_1$ divides $B - 1$ and $\gcd(N_2, B - 1) = 1$, with $N_2$ always odd. The sign-class map $\kappa_N(v) = \min(v, N - v)$ restricts to a bijection between periodic points of $g_t$ and periodic $\pm$-classes of multiplication by $c$ modulo $N$, which are precisely the multiples of $N_1$.
           </div>
         </div>
 
-        <h4>Direct-Product Decomposition &amp; Linear Semiconjugacy</h4>
-        <p>
-          Theorem 1 proves that $F_\pi$ decomposes as a direct product of independent local maps $g_{t_i}$, so the eventual period of any digit vector is $\ell_\pi(d) = \operatorname{lcm}(\ell_1(x_1), \dots, \ell_m(x_m))$ (Theorem 2). Proposition 2 establishes the universal divisibility invariant $(B - 1) \mid F_\pi(x)$, and Lemma 2 gives complementation symmetry $g_t(B^t - 1 - x) = g_t(x)$.
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Theorem 3 &amp; Full-Modulus Form &middot; Linearization on Signed Classes</div>
-          <div class="equation-display">
-            $$\kappa_R\!\left(\frac{g_t((B-1)m)}{B-1}\right) \equiv \kappa_R(\lambda m) \pmod{R}, \qquad \lambda = R_{t-1} + 1$$
-            $$g_t(v) \equiv \pm c v \pmod{B^t - 1}, \qquad c = (B - 1)B^{t-1}$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Bijection on Periodic Points:</strong> Letting $\kappa_N(v) = \min(v, N - v)$ on $N = B^t - 1$, Proposition 3 proves that $\kappa_N$ restricts to a bijection between $\operatorname{Per}(g_t)$ and the periodic $\pm$-classes of multiplication by $c$ modulo $N$.
-          </div>
-        </div>
+        <h4>Main Results</h4>
+        <ul>
+          <li><strong>Fixed-Point Count (Theorem 4):</strong> For $B \ge 2$ and $t \ge 2$, $g_t$ has $1 + \lfloor (B - 1)\gcd(B^{t-1} - 2, 2B - 1) / (2B - 1) \rfloor$ fixed points.</li>
+          <li><strong>Two-Cycle Case &amp; OEIS A003602 (Theorems 5–6):</strong> For $t = 2$, $g_2$ induces the exact two-digit Kaprekar spread map $\beta(m) = |2m - (B+1)|$ ($m \ge 1$), $\beta(0) = 0$. Writing $B + 1 = 2^s u_0$ with $u_0$ odd, every spread enters $E(B)$ within $s + 1$ steps (sharp), and the eventual rank is $(u_0 + 1)/2 = (\mathrm{odd}(B+1)+1)/2$, matching OEIS A003602.</li>
+          <li><strong>Total Collapse (Theorem 7):</strong> Every state of $g_t$ reaches $0$ if and only if $t = 1$, or $t = 2$ and $B + 1$ is a power of two.</li>
+          <li><strong>Individual Periods &amp; Transient Bound (Theorems 11–12):</strong> For $q = N_1 r$ ($r \ne 0$), minimal period is $P(r) = \min\{j \ge 1 : c^j \equiv \pm 1 \pmod{N_2 / \gcd(r, N_2)}\}$. Letting $a_0$ be the least $a \ge 0$ with $N_1 \mid c^a$, the transient length $\iota$ satisfies $a_0 \le \iota \le a_0 + 1$.</li>
+          <li><strong>Eventual Rank &amp; Semigroup (Theorem 14 &amp; Corollary 2):</strong> For cycle lengths $t_1, \dots, t_m$, $|\mathrm{Im}(F_\pi^{[j]})| = \prod_{i=1}^m (N_2(B, t_i) + 1)/2$ for all $j \ge \max_i B^{t_i}$. For a full $k$-cycle, $\langle F_\pi \rangle$ satisfies $F_\pi^{[j+P_*]} = F_\pi^{[j]}$ for sufficiently large $j$.</li>
+        </ul>
 
-        <h4>Coprime Splitting, Periods, Transients &amp; Eventual Rank</h4>
-        <p>
-          Factoring $N = B^t - 1 = N_1 N_2$ uniquely so that every prime divisor of $N_1$ divides $B - 1$ and $\gcd(N_2, B - 1) = 1$ completely separates the transient dynamics ($N_1$) from the periodic dynamics ($N_2$), which is always odd (Lemma 5).
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Theorems 9, 11, 12 &amp; 14 &middot; Complete Attractor Structure</div>
-          <div class="equation-display">
-            $$|\operatorname{Per}(g_t)| = \frac{N_2 + 1}{2}, \qquad \left|\operatorname{Im}(F_\pi^{[j]})\right| = \prod_{i=1}^m \frac{N_2(B, t_i) + 1}{2} \quad \bigl(j \ge \max_i B^{t_i}\bigr)$$
-            $$P(r) = \min\{j \ge 1 : c^j \equiv \pm 1 \pmod{N_2 / \gcd(r, N_2)}\}, \qquad P_* = \operatorname{ord}_{(\mathbb{Z}/N_2\mathbb{Z})^\times/\{\pm 1\}}(c)$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Fixed Points, Collapse &amp; Transients:</strong> For $B \ge 2, t \ge 2$, the fixed-point count is $1 + \lfloor (B-1)\gcd(B^{t-1}-2, 2B-1)/(2B-1) \rfloor$ (Theorem 4). Total collapse to $0$ occurs if and only if $t = 1$, or $t = 2$ and $B + 1$ is a power of two (Theorem 7). If $a_0$ is the least $a \ge 0$ with $N_1 \mid c^a$, the transient length satisfies $a_0 \le \iota \le a_0 + 1$ (Theorem 12).
-          </div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="data-table">
+        <h4>Selected Arithmetic Data (Table 1 of Manuscript)</h4>
+        <div class="table-wrap">
+          <table class="catalog-table">
             <thead>
-              <tr>
-                <th>$B$</th>
-                <th>$t$</th>
-                <th>$B^t - 1 = N_1 \cdot N_2$</th>
-                <th>$|\operatorname{Per}(g_t)|$</th>
-                <th>$a_0$</th>
-                <th>$P_*$</th>
-              </tr>
+              <tr><th>$B$</th><th>$t$</th><th>$B^t - 1 = N_1 \cdot N_2$</th><th>$|\mathrm{Per}(g_t)|$</th><th>$a_0$</th><th>$P_*$</th></tr>
             </thead>
             <tbody>
               <tr><td>10</td><td>2</td><td>$99 = 9 \cdot 11$</td><td>6</td><td>1</td><td>5</td></tr>
@@ -1580,542 +1548,472 @@ dialog.pdf-modal::backdrop {
         </div>
       </div>
     </details>
+
+    <div id="viewer-digit" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>The Single-Generator Theory of Cycle-Decomposed Digit-Subtraction Dynamics &middot; Integers 26 (2026), accepted</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/digit-subtraction.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-digit')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/digit-subtraction.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/digit-subtraction.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
-  <!-- 5. FORMULA FOR PI (AXIOM) -->
-  <article class="entry" data-group="research" data-category="mathematics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Mathematics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-status">In Review &middot; Axiom</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Analysis &amp; Analytic Number Theory</span>
-      </div>
-      <span class="entry-date">2026</span>
+  <!-- 5. FORMULA FOR PI -->
+  <article class="entry" data-section="research" data-category="mathematics">
+    <div class="entry-meta">
+      <span class="entry-tag">Mathematics</span>
+      <span class="entry-sep">/</span>
+      <span class="entry-status">In Review at <em>Axiom</em> (2026)</span>
+      <span class="entry-sep">/</span>
+      <span>Analytic Number Theory</span>
     </div>
-
     <h3 class="entry-title">Rediscovering a Formula for &pi;</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">In Review at Axiom (2026)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra</div>
     <p class="entry-abstract">
-      Developing an accidental handwritten calculation error into an elementary closed-form proof for a one-parameter family of central binomial coefficient series $S(a)$. By representing reciprocal central binomial coefficients via Euler's Beta integral and interchanging summation and integration via uniform convergence, the sum evaluates in closed form without invoking generalized hypergeometric machinery (${}_2F_1$), yielding geometric convergence to $\pi$ in just a few terms.
+      Developing an accidental handwritten calculation error into an elementary closed-form proof for a one-parameter family of central binomial coefficient series $S(a)$. By representing reciprocal central binomial coefficients via Euler's Beta integral and interchanging summation and integration via uniform convergence, the sum evaluates in closed form without invoking generalized hypergeometric machinery (${}_2F_1$), yielding geometric convergence to $\pi$.
     </p>
-
+    <div class="entry-doi">
+      DOI: <a href="https://doi.org/10.5281/zenodo.23005968" target="_blank" rel="noopener">10.5281/zenodo.23005968</a>
+    </div>
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/formula-for-pi.pdf', 'Rediscovering a Formula for π')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/formula-for-pi.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/formula-for-pi.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-doi" href="https://doi.org/10.5281/zenodo.23005968" target="_blank" rel="noopener">doi:10.5281/zenodo.23005968</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-pi')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-pi')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/formula-for-pi.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/formula-for-pi.pdf" download>Download</a>
+      <a class="action-link" href="https://doi.org/10.5281/zenodo.23005968" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
 
-    <details class="derivation" id="deriv-pi">
-      <summary><span>Beta-Integral Derivation &amp; Special Values</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>Closed-Form Convergence and Central Binomial Sums</h4>
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes &amp; closed-form derivation</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Beta-Integral Representation</h4>
         <p>
-          While manipulating series expansions for $\pi$ by hand, an algebraic error produced the unexpected sum:
-          $$\sum_{n=0}^{\infty}\frac{2^n}{\binom{2n+1}{n+1}} = 1+\frac{\pi}{2}$$
-          Can this be rigorously proven without relying on generalized hypergeometric machinery (${}_2F_1$), and generalized into a continuous family of rapidly converging formulas?
+          For $S(a) = \sum_{n \ge 0} \frac{a^n}{\binom{2n+1}{n+1}}$ with real $|a| < 4$, applying Euler's Beta integral yields $\frac{1}{\binom{2n+1}{n+1}} = (n+1)\int_0^1 t^n(1-t)^n\,dt$. Since $t(1-t) \le 1/4$ on $[0,1]$, the series converges uniformly, converting the sum into $\int_0^1 \frac{dt}{(1 - at(1-t))^2}$, evaluated directly by completing the square.
         </p>
 
-        <h4>Elementary Calculus via the Beta-Integral Representation</h4>
-        <p>
-          We construct a self-contained derivation for the entire one-parameter family $S(a) = \sum_{n \ge 0} \frac{a^n}{\binom{2n+1}{n+1}}$ valid for all real $|a| < 4$. Rather than invoking heavy hypergeometric identities, the proof applies Euler's Beta integral identity to rewrite the reciprocal central binomial coefficient:
-          $$\frac{1}{\binom{2n+1}{n+1}} = (n+1)\int_0^1 t^n(1-t)^n\,dt$$
-          Because $t(1-t) \le 1/4$ on $[0,1]$, the power series converges uniformly for $|a| < 4$. Interchanging summation and integration converts the sum into $\int_0^1 \frac{dt}{(1 - at(1-t))^2}$, which is evaluated directly by completing the square and applying elementary substitutions.
-        </p>
-
-        <div class="equation-box">
-          <div class="equation-label">Closed-Form Evaluation for Real |a| &lt; 4</div>
-          <div class="equation-display">
-            $$S(a) = \sum_{n=0}^\infty \frac{a^n}{\binom{2n+1}{n+1}}$$
-            $$= \frac{2}{4-a} + \frac{8}{(4-a)^{3/2}\sqrt{a}}\,\arctan\sqrt{\frac{a}{4-a}}$$
+        <div class="eq-block">
+          <div class="eq-label">Closed-Form Evaluation for Real $|a| < 4$</div>
+          <div class="eq-display">
+            $$S(a) = \sum_{n=0}^\infty \frac{a^n}{\binom{2n+1}{n+1}} = \frac{2}{4-a} + \frac{8}{(4-a)^{3/2}\sqrt{a}}\,\arctan\sqrt{\frac{a}{4-a}}$$
           </div>
-          <div class="equation-explanation">
-            <strong>Special Exact Values:</strong> $S(1) = \frac{2}{3} + \frac{4\pi}{9\sqrt{3}}$, $S(2) = 1 + \frac{\pi}{2}$, and $S(3) = 2 + \frac{8\pi}{3\sqrt{3}}$.
+          <div class="eq-note">
+            Special values: $S(1) = \frac{2}{3} + \frac{4\pi}{9\sqrt{3}}$, $S(2) = 1 + \frac{\pi}{2}$, and $S(3) = 2 + \frac{8\pi}{3\sqrt{3}}$.
           </div>
         </div>
 
-        <h4>Geometric Convergence</h4>
         <p>
-          The terms shrink geometrically at rate $(a/4)^n$. In contrast to the classical Leibniz alternating series which requires $10^7$ terms for 7 decimal digits of $\pi$, choosing the acceleration parameter $a = 2 - \sqrt{2}$ yields <strong>7 correct digits of $\pi$ in just 8 terms</strong>.
+          Terms shrink geometrically as $(a/4)^n$. Choosing $a = 2 - \sqrt{2}$ gives 7 correct decimal digits of $\pi$ in 8 terms, compared with $10^7$ terms for the alternating Leibniz series.
         </p>
       </div>
     </details>
+
+    <div id="viewer-pi" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Rediscovering a Formula for &pi; &middot; Anshveer Bindra</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/formula-for-pi.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-pi')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/formula-for-pi.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/formula-for-pi.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
   <!-- 6. QFT IN DE SITTER SPACE -->
-  <article class="entry" data-group="research" data-category="physics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Physics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Expository Treatise &middot; Curved Spacetime &amp; Horizon Thermodynamics</span>
-      </div>
-      <span class="entry-date">2026</span>
+  <article class="entry" data-section="research" data-category="physics">
+    <div class="entry-meta">
+      <span class="entry-tag">Physics</span>
+      <span class="entry-sep">/</span>
+      <span>Expository Treatise</span>
+      <span class="entry-sep">/</span>
+      <span>Curved Spacetime</span>
+      <span class="entry-sep">/</span>
+      <span>2026</span>
     </div>
-
     <h3 class="entry-title">Quantum Field Theory in de Sitter Space: Foundations, Challenges, and Implications for Physics</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">Preprint (2026)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra</div>
     <p class="entry-abstract">
-      A systematic pedagogical treatise on quantum fields in accelerating cosmological backgrounds. Because de Sitter space lacks a global timelike Killing vector, the classical observer-independent vacuum ceases to exist, radiating thermal particles at the Gibbons-Hawking temperature $T = H / 2\pi$. The work bridges ambient-space hyperboloid embeddings in $\mathbb{R}^{1,d}$ with direct-sum Fock spaces, Bunch-Davies state constructions, and infrared loop anomalies.
+      A systematic treatise on quantum fields in accelerating cosmological backgrounds. Because de Sitter space lacks a global timelike Killing vector, an observer-independent vacuum ceases to exist, and static observers detect thermal radiation at the Gibbons-Hawking temperature $T = H / 2\pi$. The work connects ambient-space hyperboloid embeddings in $\mathbb{R}^{1,d}$ with direct-sum Fock spaces, Bunch-Davies state constructions, and infrared loop anomalies.
     </p>
-
+    <div class="entry-doi">
+      DOI: <a href="https://doi.org/10.5281/zenodo.20476560" target="_blank" rel="noopener">10.5281/zenodo.20476560</a>
+    </div>
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/qft-de-sitter.pdf', 'Quantum Field Theory in de Sitter Space')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/qft-de-sitter.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/qft-de-sitter.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-doi" href="https://doi.org/10.5281/zenodo.20476560" target="_blank" rel="noopener">doi:10.5281/zenodo.20476560</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-qft')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-qft')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/qft-de-sitter.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/qft-de-sitter.pdf" download>Download</a>
+      <a class="action-link" href="https://doi.org/10.5281/zenodo.20476560" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
 
-    <details class="derivation" id="deriv-qft">
-      <summary><span>Formalisms, Horizon Temperature &amp; Open Problems</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>Thermal Radiation and the Absence of Global Invariants</h4>
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, formalisms &amp; horizon thermodynamics</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Thermal Radiation and Vacuum Ambiguity</h4>
         <p>
-          De Sitter space describes both the primordial inflation of the early universe and the current dark-energy accelerated expansion. However, standard quantum field theory requires fundamental modification here: there is no global timelike Killing vector, meaning there is no unique, canonical &ldquo;empty vacuum.&rdquo; Instead, a continuous family of vacua (the $\alpha$-vacua) exists, static observers detect unavoidable thermal radiation at temperature $T_{\rm dS} = H/2\pi$, and massless scalar fields develop infrared divergences that threaten perturbation theory.
+          Without a global timelike Killing vector, de Sitter space admits a continuous family of $\alpha$-vacua rather than a unique empty vacuum. Static observers detect thermal radiation at $T_{\rm dS} = H/2\pi$, and massless scalar fields develop infrared divergences that complicate perturbation theory.
         </p>
-
-        <h4>Direct-Sum Fock Spaces and Ambient Space Embedding</h4>
         <ul>
-          <li><strong>Direct-Sum QFT:</strong> Replaces the single Hilbert space with $\mathcal{H}_+ \oplus \mathcal{H}_-$, separating time orientations. While the total state remains pure and unitary, an observer restricted to one sector sees the reduced density matrix $\rho_+ = \mathrm{Tr}_- |\Psi\rangle\langle\Psi|$, which is thermal. Thermality is thus demonstrated to be an exact consequence of horizon entanglement.</li>
-          <li><strong>Ambient Space Formalism:</strong> Embeds 4D de Sitter space as a 5D hyperboloid $-X_0^2 + X_1^2 + \dots + X_4^2 = H^{-2}$ in flat Minkowski space, allowing $\mathrm{SO}(1,4)$ transformations to act as linear matrix multiplications, resolving coordinate singularities and tracing infrared divergences to indecomposable group representations.</li>
+          <li><strong>Direct-Sum QFT:</strong> Replaces the single Hilbert space with $\mathcal{H}_+ \oplus \mathcal{H}_-$, separating time orientations. Restricting a pure global state to one sector yields the thermal reduced density matrix $\rho_+ = \mathrm{Tr}_- |\Psi\rangle\langle\Psi|$.</li>
+          <li><strong>Ambient Space Formalism:</strong> Embeds 4D de Sitter space as a 5D hyperboloid in flat Minkowski space so $\mathrm{SO}(1,4)$ acts linearly, linking infrared divergences to indecomposable group representations.</li>
         </ul>
 
-        <div class="equation-box">
-          <div class="equation-label">Gibbons-Hawking Temperature &amp; Ambient Hyperboloid</div>
-          <div class="equation-display">
-            $$T_{\rm dS} = \frac{H}{2\pi}, \qquad \mathcal{P}_\phi = \frac{H^2}{4\pi^2}$$
-            $$-X_0^2 + \sum_{i=1}^4 X_i^2 = H^{-2}$$
+        <div class="eq-block">
+          <div class="eq-label">Gibbons-Hawking Temperature &amp; Ambient Hyperboloid</div>
+          <div class="eq-display">
+            $$T_{\rm dS} = \frac{H}{2\pi}, \qquad \mathcal{P}_\phi = \frac{H^2}{4\pi^2}, \qquad -X_0^2 + \sum_{i=1}^4 X_i^2 = H^{-2}$$
           </div>
-          <div class="equation-explanation">
-            <strong>Symbol Key:</strong> $H$ is the Hubble expansion parameter, $T_{\rm dS}$ is the horizon temperature in natural units ($\hbar = c = k_B = 1$), and $\mathcal{P}_\phi$ is the primordial scalar perturbation power spectrum that seeds cosmological structure.
+          <div class="eq-note">
+            $H$ is the Hubble parameter, $T_{\rm dS}$ is the horizon temperature in natural units ($\hbar = c = k_B = 1$), and $\mathcal{P}_\phi$ is the primordial scalar perturbation power spectrum.
           </div>
         </div>
-
-        <h4>Horizon Thermodynamics and Primordial Perturbations</h4>
-        <p>
-          Connects group-theoretic foundations directly to observable signatures in the Cosmic Microwave Background, and surveys active open problems in the field: constructing gauge-invariant observables in quantum gravity, non-perturbative vacuum stability in string theory, and the status of the dS/CFT correspondence.
-        </p>
       </div>
     </details>
+
+    <div id="viewer-qft" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Quantum Field Theory in de Sitter Space &middot; Anshveer Bindra</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/qft-de-sitter.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-qft')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/qft-de-sitter.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/qft-de-sitter.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
   <!-- 7. HOMOLOGY TO DE RHAM COHOMOLOGY -->
-  <article class="entry" data-group="research" data-category="mathematics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Mathematics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Expository Treatise &middot; Differential Topology</span>
-      </div>
-      <span class="entry-date">2025</span>
+  <article class="entry" data-section="research" data-category="mathematics">
+    <div class="entry-meta">
+      <span class="entry-tag">Mathematics</span>
+      <span class="entry-sep">/</span>
+      <span>Expository Treatise</span>
+      <span class="entry-sep">/</span>
+      <span>Differential Topology</span>
+      <span class="entry-sep">/</span>
+      <span>2025</span>
     </div>
-
     <h3 class="entry-title">From Homology to de Rham Cohomology: An Expository Journey through the Topology of Smooth Manifolds</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">Preprint (2025)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra</div>
     <p class="entry-abstract">
-      A systematic pedagogical bridge between combinatorial algebraic topology and smooth differential geometry. Developing singular homology, differential forms, Stokes' Theorem, and the Mayer&ndash;Vietoris sequence, the exposition culminates in a complete, self-contained proof of de Rham's duality theorem, establishing that $\int: H^k_{\text{dR}}(M) \to \operatorname{Hom}(H_k(M), \mathbb{R})$ is an isomorphism of finite-dimensional vector spaces.
+      A systematic bridge between combinatorial algebraic topology and smooth differential geometry. Developing singular homology, differential forms, Stokes' Theorem, and the Mayer&ndash;Vietoris sequence, the exposition culminates in a self-contained proof of de Rham's duality theorem, establishing that $\int: H^k_{\text{dR}}(M) \to \operatorname{Hom}(H_k(M), \mathbb{R})$ is an isomorphism of finite-dimensional vector spaces.
     </p>
-
+    <div class="entry-doi">
+      DOI: <a href="https://doi.org/10.22541/au.175683844.48037590/v1" target="_blank" rel="noopener">10.22541/au.175683844.48037590/v1</a>
+    </div>
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/homology-to-de-rham.pdf', 'From Homology to de Rham Cohomology')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/homology-to-de-rham.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/homology-to-de-rham.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-doi" href="https://doi.org/10.22541/au.175683844.48037590/v1" target="_blank" rel="noopener">doi:10.22541/au.175683844.48037590/v1</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-topology')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-topology')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/homology-to-de-rham.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/homology-to-de-rham.pdf" download>Download</a>
+      <a class="action-link" href="https://doi.org/10.22541/au.175683844.48037590/v1" target="_blank" rel="noopener">Authorea DOI</a>
     </div>
 
-    <details class="derivation" id="deriv-topology">
-      <summary><span>Singular Chains, Differential Forms &amp; de Rham's Theorem</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>From Singular Simplices to Smooth Differential Forms</h4>
-        <p>
-          Local calculus cannot distinguish an open disk from an entire sphere: both look Euclidean under sufficient magnification. How can local differential calculus detect the global presence of holes, voids, and twists in multidimensional spaces?
-        </p>
-
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes &amp; theorem outline</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Singular Chains, Differential Forms, and de Rham's Theorem</h4>
         <ul>
-          <li><strong>Homology:</strong> Simplicial complexes, chain groups, the boundary operator $\partial$ with $\partial^2 = 0$, cycles modulo boundaries $H_k(M) = \ker \partial_k / \operatorname{im} \partial_{k+1}$, and singular homology.</li>
+          <li><strong>Homology:</strong> Simplicial complexes, chain groups, boundary operator $\partial$ ($\partial^2 = 0$), $H_k(M) = \ker \partial_k / \operatorname{im} \partial_{k+1}$, and singular homology.</li>
           <li><strong>Cohomology &amp; Duality:</strong> Cochains, coboundary operator $d$, cup products $\smile$, the Mayer&ndash;Vietoris exact sequence, and Poincar&eacute; duality.</li>
-          <li><strong>Differential Forms:</strong> The exterior algebra $\bigwedge^k T^*M$, exterior derivative $d$ with $d^2 = 0$, pullbacks, and the generalized Stokes' Theorem $\int_M d\omega = \int_{\partial M} \omega$.</li>
+          <li><strong>Differential Forms:</strong> Exterior algebra $\bigwedge^k T^*M$, exterior derivative $d$ ($d^2 = 0$), pullbacks, and the generalized Stokes' Theorem.</li>
         </ul>
 
-        <div class="equation-box">
-          <div class="equation-label">De Rham Isomorphism &amp; Generalized Stokes' Theorem</div>
-          <div class="equation-display">
-            $$H^k_{\mathrm{dR}}(M) \;\cong\; H^k(M; \mathbb{R})$$
-            $$\int_M d\omega = \int_{\partial M} \omega$$
+        <div class="eq-block">
+          <div class="eq-label">De Rham Isomorphism &amp; Generalized Stokes' Theorem</div>
+          <div class="eq-display">
+            $$H^k_{\mathrm{dR}}(M) \;\cong\; H^k(M; \mathbb{R}), \qquad \int_M d\omega = \int_{\partial M} \omega$$
           </div>
-          <div class="equation-explanation">
-            <strong>The Deep Insight:</strong> The vector space of closed forms modulo exact forms ($H^k_{\mathrm{dR}}(M)$) is canonically isomorphic to the singular cohomology groups with real coefficients ($H^k(M;\mathbb{R})$).
+          <div class="eq-note">
+            Supported by explicit computations on $n$-spheres $S^n$, $n$-tori $T^n$, punctured Euclidean spaces $\mathbb{R}^n \setminus \{0\}$, real projective spaces $\mathbb{RP}^n$, and compact Riemann surfaces of genus $g$.
           </div>
         </div>
-
-        <h4>Computed Examples</h4>
-        <p>
-          Concludes with a complete proof of de Rham's Theorem, supported by explicit computations on $n$-spheres $S^n$, $n$-tori $T^n$, punctured Euclidean spaces $\mathbb{R}^n \setminus \{0\}$, real projective spaces $\mathbb{RP}^n$, and compact Riemann surfaces of genus $g$.
-        </p>
       </div>
     </details>
+
+    <div id="viewer-topology" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>From Homology to de Rham Cohomology &middot; Anshveer Bindra</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/homology-to-de-rham.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-topology')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/homology-to-de-rham.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/homology-to-de-rham.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 </section>
 
-<!-- ======================================================================
-     SECTION II: COMPETITIONS (3 MANUSCRIPTS)
-     ====================================================================== -->
-<section id="competitions" class="content-section" data-section="competitions">
-  <div class="section-header">
-    <div class="section-index">3 manuscripts</div>
-    <h2>Competitions</h2>
-    <p>Team and individual competition papers in combinatorics on words, spatial optimization, and medical beamline physics.</p>
+<!-- ========================================================================
+     SECTION II: COMPETITION RESEARCH (3 MANUSCRIPTS)
+     ======================================================================== -->
+<section id="competitions" class="catalog-section" data-section="competitions">
+  <div class="catalog-section-head">
+    <h2>Competition Research</h2>
+    <span class="catalog-section-note">3 Manuscripts &middot; ETEAM, IM&sup2;C &amp; BBLC</span>
   </div>
+  <p class="section-intro">
+    Mathematical modeling, combinatorial proof, and experimental beamline proposals submitted to international team competitions.
+  </p>
 
-  <!-- 8. ETEAM PROBLEM 10 -->
-  <article class="entry" data-group="competitions" data-category="mathematics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Mathematics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Competition &middot; Formal Language Theory</span>
-      </div>
-      <span class="entry-date">2024</span>
+  <!-- 1. ETEAM 2024: PLAY ON WORDS -->
+  <article class="entry" data-section="competitions" data-category="mathematics">
+    <div class="entry-meta">
+      <span class="entry-tag">Mathematics</span>
+      <span class="entry-sep">/</span>
+      <span>Competition Manuscript</span>
+      <span class="entry-sep">/</span>
+      <span>ETEAM / LGP Lumi&egrave;res, 2024</span>
     </div>
-
     <h3 class="entry-title">Play on Words: Code Effectiveness, Density Dichotomy, and Metric Continuity in Free Monoids</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">ETEAM / LGP Lumi&egrave;res, Problem 10 (2024)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra</div>
     <p class="entry-abstract">
-      A mathematical investigation into the asymptotic growth, combinatorial density, and topological continuity of finite code generators over free monoids $\{0, 1\}^*$, authored for Problem 10 of the European Team Mathematical Olympiad (ETEAM / LGP Lumi&egrave;res). Defining code effectiveness $\mathrm{Eff}(S) = \lim_{n\to\infty} |S^{\le n}|^{1/n}$, we prove existence via submultiplicativity and Fekete&rsquo;s Subadditive Lemma, establishing sharp extremal bounds $1 \le \mathrm{Eff}(S) \le |S|$. We show that maximal effectiveness characterizes uniquely decodable codes, reduce minimal concatenation length $\ell_S(v)$ to shortest paths on directed acyclic position graphs, equip code spaces with a prefix metric to prove uniform continuity of $\mathrm{Eff}(S)$, prove a density dichotomy $\mathcal{D}(S) \in \{0, |S|/(|S|-1)\}$, and resolve the length-constrained sparsity problem via antichain counting in the prefix poset.
+      An investigation into the asymptotic growth, combinatorial density, and topological continuity of finite code generators over free monoids $\{0, 1\}^*$, written for Problem 10 of the European Team Mathematical Olympiad (ETEAM / LGP Lumi&egrave;res). Defining code effectiveness $\mathrm{Eff}(S) = \lim_{n\to\infty} |S^{\le n}|^{1/n}$, we prove existence via submultiplicativity and Fekete&rsquo;s Subadditive Lemma, establish $1 \le \mathrm{Eff}(S) \le |S|$, characterize unique decodability as the maximal-effectiveness boundary, reduce minimal concatenation length $\ell_S(v)$ to shortest paths on cut-point DAGs, prove uniform continuity of $\mathrm{Eff}(S)$ under a prefix metric, establish a density dichotomy $\mathcal{D}(S) \in \{0, |S|/(|S|-1)\}$, and resolve length-constrained sparsity via antichain counting in the prefix poset.
     </p>
-
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/eteam-play-on-words.pdf', 'Play on Words — ETEAM Problem 10')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/eteam-play-on-words.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/eteam-play-on-words.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-eteam')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-eteam')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/eteam-play-on-words.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/eteam-play-on-words.pdf" download>Download</a>
     </div>
 
-    <details class="derivation" id="deriv-eteam">
-      <summary><span>Combinatorial Proofs, DAG Reduction &amp; Poset Antichains</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>1. Submultiplicative Sequences &amp; Fekete&rsquo;s Subadditive Lemma</h4>
-        <p>
-          Given a finite generating code $S \subset \{0, 1\}^*$ of cardinality $|S| = k \ge 2$, let $S^{\le n}$ denote the set of words formed by concatenating at most $n$ codewords from $S$. Concatenating any word in $S^{\le m}$ with a word in $S^{\le n}$ yields a word in $S^{\le (m+n)}$. Consequently, the concatenation map $S^{\le m} \times S^{\le n} \to S^{\le (m+n)}$ is surjective onto its image, establishing submultiplicativity:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Submultiplicativity &amp; Asymptotic Effectiveness</div>
-          <div class="equation-display">
-            $$a_{m+n} \le a_m a_n \quad \text{for } a_n = |S^{\le n}|$$
-            $$\mathrm{Eff}(S) = \lim_{n\to\infty} a_n^{1/n} = \inf_{n\ge 1} a_n^{1/n}, \qquad 1 \le \mathrm{Eff}(S) \le |S|$$
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, DAG reduction &amp; poset antichain formula</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Submultiplicativity &amp; Unique Decodability</h4>
+        <div class="eq-block">
+          <div class="eq-label">Asymptotic Code Effectiveness</div>
+          <div class="eq-display">
+            $$a_{m+n} \le a_m a_n \quad (a_n = |S^{\le n}|) \implies \mathrm{Eff}(S) = \lim_{n\to\infty} a_n^{1/n} = \inf_{n\ge 1} a_n^{1/n}$$
+            $$1 \le \mathrm{Eff}(S) \le |S|, \qquad \mathrm{Eff}(S) = |S| \iff S \text{ is uniquely decodable}$$
           </div>
-          <div class="equation-explanation">
-            <strong>Proof Mechanism:</strong> Taking logarithms transforms $a_{m+n} \le a_m a_n$ into $b_{m+n} \le b_m + b_n$ for $b_n = \ln a_n$. Applying Fekete&rsquo;s Subadditive Lemma guarantees that $\lim_{n\to\infty} b_n/n = \inf_{n\ge 1}(b_n/n)$ exists finitely. Exponentiating yields $\mathrm{Eff}(S)$. The lower bound is sharp for sets of word powers $S = \{\varepsilon, w, \dots, w^{k-1}\}$ where $|S^{\le n}| = (k-1)n + 1 \implies \mathrm{Eff}(S) = 1$.
-          </div>
-        </div>
-
-        <h5>2. Unique Decodability &amp; The Upper Bound Dichotomy</h5>
-        <p>
-          When $S$ is uniquely decodable (e.g., prefix-free), every sequence of $n$ codewords produces a distinct word, giving $|S^{\le n}| = \sum_{j=0}^n k^j = (k^{n+1}-1)/(k-1)$, which attains $\mathrm{Eff}(S) = k$. Conversely, if $S$ fails unique decodability, there exist two distinct sequences $u_1 \dots u_r = v_1 \dots v_s =: w$. Constructing the length-$(r+s)$ words $(u_1 \dots u_r, v_1 \dots v_s)$ and $(v_1 \dots v_s, u_1 \dots u_r)$ produces a collision, forcing:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Strict Inequality for Non-Uniquely Decodable Codes</div>
-          <div class="equation-display">
-            $$a_{r+s} \le k^{r+s} - 1 \implies a_{r+s}^{1/(r+s)} < k$$
-            $$\mathrm{Eff}(S) = \inf_{n\ge 1} a_n^{1/n} \le a_{r+s}^{1/(r+s)} < k$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Significance:</strong> Unique decodability is the exact boundary separating maximum combinatorial entropy $\mathrm{Eff}(S) = k$ from sub-exponential degradation $\mathrm{Eff}(S) < k$.
+          <div class="eq-note">
+            Taking logarithms turns submultiplicativity into subadditivity for Fekete's Lemma. Any collision $u_1 \cdots u_r = v_1 \cdots v_s$ forces $a_{r+s} \le |S|^{r+s} - 1$, yielding $\mathrm{Eff}(S) < |S|$.
           </div>
         </div>
 
-        <h5>3. Minimal Decomposition Length $\ell_S(v)$ via Acyclic Position Graphs</h5>
+        <h4>Cut-Point DAG, Metric Continuity &amp; Poset Sparsity</h4>
         <p>
-          For a target word $v \in S^*$ of length $L$, the minimal number of codewords required to form $v$ is determined by constructing a directed acyclic graph $G = (V, E)$ where vertices $V = \{0, 1, \dots, L\}$ represent boundary cut-points between characters, with directed edges:
+          For a target word $v$ of length $L$, build the DAG on vertices $\{0, \dots, L\}$ with edge $(i \to j) \iff v[i+1:j] \in S$; then $\ell_S(v) = \mathrm{dist}_G(0, L)$ in $O(L^2)$ time. Under the prefix metric $d(u, v) = 2^{-|P|}$ and Hausdorff-type distance on code sets, $d(S_n, T_n) \to 0$ implies $\mathrm{Eff}(S_n) - \mathrm{Eff}(T_n) \to 0$.
         </p>
-        <div class="equation-box">
-          <div class="equation-label">Shortest-Path Equivalence on Cut-Point DAG</div>
-          <div class="equation-display">
-            $$(i \to j) \in E \iff v[i+1 : j] \in S$$
-            $$\ell_S(v) = \mathrm{dist}_G(0, L) = \min_{\text{paths } 0 \leadsto L} (\text{number of edges})$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Algorithmic Complexity:</strong> Because every edge $(i \to j)$ satisfies $i < j$, the graph contains no cycles. The shortest path from source vertex $0$ to target vertex $L$ can be solved exactly in $O(L^2)$ time using topological relaxation.
-          </div>
-        </div>
 
-        <h5>4. Metric Topology on Words &amp; Uniform Effectiveness Continuity</h5>
-        <p>
-          Equipping $\{0, 1\}^*$ with the prefix metric $d(u, v) = 2^{-|P|}$ (where $P$ is the longest common prefix of $u$ and $v$) and code subsets with the Hausdorff-type metric $d(S, T) = \max(\sup_{x\in S}\inf_{y\in T} d(x,y), \sup_{y\in T}\inf_{x\in S} d(x,y))$, we prove:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Metric Convergence &amp; Continuity Theorem</div>
-          <div class="equation-display">
-            $$\lim_{n\to\infty} d(S_n, T_n) = 0 \implies \lim_{n\to\infty} \big(\mathrm{Eff}(S_n) - \mathrm{Eff}(T_n)\big) = 0$$
+        <div class="eq-block">
+          <div class="eq-label">Poset Antichain Characterization of Length-Constrained Sparsity</div>
+          <div class="eq-display">
+            $$\omega_{0,k} = \frac{1}{2^k} \left[ \sum_{j=2}^k \binom{|P_k|}{j} - \sum_{j=2}^k a_j^{(k)} \right], \qquad |P_k| = 2^{k+1} - 1$$
           </div>
-          <div class="equation-explanation">
-            <strong>Structural Insight:</strong> When $d(S_n, T_n) < 2^{-L}$ with $L > k \ell_{\max}$, each codeword in $S_n$ shares a prefix of length $L$ with its partner in $T_n$. This yields mutual injections between $k$-block concatenations, forcing exact equality $|S_n^{\le k}| = |T_n^{\le k}|$ for all sufficiently large $n$ and ensuring convergence of their infimum limits.
-          </div>
-        </div>
-
-        <h5>5. Code Density Dichotomy &amp; Poset Antichain Formula</h5>
-        <p>
-          The code density $\mathcal{D}(S) = \lim_{n\to\infty} |S^{\le n}|/|S|^n$ satisfies a clean dichotomy: it equals $|S|/(|S|-1)$ if $S$ is uniquely decodable, and identically $0$ otherwise. To study the normalized counts $\omega_{0,k}$ under a maximum codeword length constraint $|w| \le k$, we reinterpret codes as antichains in the prefix poset $(P_k, \preceq)$:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Poset Antichain Characterization of Sparsity</div>
-          <div class="equation-display">
-            $$\omega_{0,k} = \frac{1}{2^k} \left[ \sum_{j=2}^k \binom{|P_k|}{j} - \sum_{j=2}^k a_j^{(k)} \right]$$
-            $$|P_k| = 2^{k+1} - 1, \qquad a_j^{(k)} = |\{S \subseteq P_k : |S| = j, \; S \text{ is an antichain}\}|$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Combinatorial Synthesis:</strong> Non-uniquely decodable codes correspond precisely to subsets of the prefix poset that fail to form antichains. For $k=2$, $|P_2| = 7$, $\binom{7}{2} = 21$, $a_2^{(2)} = 11$ antichains, yielding exactly $|S_2| = 10$ and $\omega_{0,2} = 10/4 = 5/2$.
+          <div class="eq-note">
+            $a_j^{(k)}$ counts $j$-element antichains in the prefix poset $(P_k, \preceq)$. For $k=2$, $|P_2|=7$, $\binom{7}{2}=21$, $a_2^{(2)}=11$, giving $\omega_{0,2} = 10/4 = 5/2$.
           </div>
         </div>
       </div>
     </details>
+
+    <div id="viewer-eteam" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Play on Words &middot; ETEAM Problem 10 &middot; Anshveer Bindra</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/eteam-play-on-words.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-eteam')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/eteam-play-on-words.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/eteam-play-on-words.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
-  <!-- 9. IM2C 2026: ETOSHA -->
-  <article class="entry" data-group="competitions" data-category="mathematics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Mathematics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Competition &middot; Spatial Optimization &amp; Operations Research</span>
-      </div>
-      <span class="entry-date">2026</span>
+  <!-- 2. IM2C 2026: ETOSHA CONSERVATION -->
+  <article class="entry" data-section="competitions" data-category="mathematics">
+    <div class="entry-meta">
+      <span class="entry-tag">Mathematics</span>
+      <span class="entry-sep">/</span>
+      <span>Competition Manuscript</span>
+      <span class="entry-sep">/</span>
+      <span>IM&sup2;C, 2026</span>
+      <span class="entry-sep">/</span>
+      <span>Spatial Optimization</span>
     </div>
-
     <h3 class="entry-title">On the Minimisation of Conservation Loss in Etosha National Park Through Optimal Resource Allocation</h3>
-    <p class="entry-authors">Anshveer Bindra, Tanish Kulkarni, Vedansh Saha &amp; Nipun Saha &middot; <span class="entry-venue">IM&sup2;C (2026)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra, Tanish Kulkarni, Vedansh Saha, Nipun Saha</div>
     <p class="entry-abstract">
-      A mathematical modeling study (with complete codebase and computational appendices) developing a spatially explicit mixed-integer nonlinear programming (MINLP) optimization framework to allocate rangers, aerial drones, camera traps, and satellite imagery across Etosha National Park (22,935 km&sup2;, Namibia). Tessellating the reserve into 990 grid cells ($5 \times 5\text{ km}$), we construct time-varying multi-threat fields for rhino poaching, wildfire, and human-wildlife conflict. We formulate a discounted-horizon loss function over 52 weeks and solve its continuous relaxation using Spectral Projected Gradient (SPG) descent with Barzilai-Borwein updates and simplex projections, followed by largest-remainder integer rounding. The deployment achieves 99.08%-optimality (integrality gap $< 1\%$), reduces conservation loss by 40.3%, provides 86.6% spatial coverage (92.3% weighted by ecological importance), and demonstrates structural stability across 60 Monte Carlo uncertainty simulations and reserve portability to Yellowstone and Kakadu.
+      A spatially explicit mixed-integer nonlinear programming (MINLP) framework allocating rangers, aerial drones, camera traps, and satellite imagery across Etosha National Park (22,935 km&sup2;, Namibia). Tessellating the reserve into 990 grid cells ($5 \times 5\text{ km}$), we construct time-varying threat fields for rhino poaching, wildfire, and human-wildlife conflict over a 52-week horizon. Solving the continuous relaxation via Spectral Projected Gradient (SPG) descent with Barzilai-Borwein step sizes and largest-remainder rounding achieves 99.08% optimality (integrality gap $0.925\%$), cuts conservation loss by 40.3%, and retains structural stability across 60 Monte Carlo runs and reserve portability tests to Yellowstone and Kakadu.
     </p>
-
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/im2c-etosha-conservation.pdf', 'Conservation Loss in Etosha National Park — IM²C 2026')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/im2c-etosha-conservation.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/im2c-etosha-conservation.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-im2c')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-im2c')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/im2c-etosha-conservation.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/im2c-etosha-conservation.pdf" download>Download</a>
     </div>
 
-    <details class="derivation" id="deriv-im2c">
-      <summary><span>MINLP Formulation, SPG Optimization &amp; Spatial Simulation</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>1. Multi-Threat Quantification &amp; Ecological Importance Weights</h4>
-        <p>
-          Etosha&rsquo;s 990 grid cells are characterized by composite ecological weights $w_i$ combining species priority scores $S_i$ (derived from GBIF records, IUCN status, and Namibian endemism), seasonal waterhole proximity $W_i(t) = q \exp(-\alpha_w d_i^w)$, spatial corridor connectivity $C_i$, and fire potential $\tilde{\Psi}_i$:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Composite Ecological Weight &amp; Boundary Threat Amplification</div>
-          <div class="equation-display">
-            $$w_i = \frac{\tilde{S}_i(1 + 0.40 W_i) + 0.20 C_i + 0.15 \tilde{\Psi}_i}{\max_j [\;\cdot\;] + \varepsilon}$$
-            $$\hat{\tau}_i^P(0) = \tau_i^P(0) \Big(1 + 0.60 \exp(-d_i^b / 8\text{ km})\Big)$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Threat Dynamics:</strong> Weekly threat vectors evolve through first-order mean-reverting Markov updates $\tau(t+1) = \max(0, \rho \tau(t) + \mu \hat{\tau}(0) s(t) \phi(t))$, where poaching persistence ($\rho_P = 0.85$) reflects corridor entrenchment, while wildfire fuel exhaustion exhibits low persistence ($\rho_F = 0.20$).
-          </div>
-        </div>
-
-        <h5>2. Non-Convex Mixed-Integer Nonlinear Program (MINLP)</h5>
-        <p>
-          Protection probabilities against poaching $p_i^P$, wildfire $p_i^F$, and conflict $p_i^H$ combine ranger deterrence $\Delta_i = 1 - e^{-\lambda h_i^r}$, rapid response $p_i^{\text{resp}}$, and multi-sensor detection $\Sigma_i^P = 1 - (1 - \sigma_d^P h_i^d)(1 - \sigma_c u_i^c)(1 - \sigma_r h_i^r)$. The discounted 52-week horizon objective is:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Discounted-Horizon Conservation Objective &amp; Budget Constraint</div>
-          <div class="equation-display">
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, MINLP formulation &amp; SPG optimization</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Objective Function &amp; Continuous Relaxation</h4>
+        <div class="eq-block">
+          <div class="eq-label">Discounted 52-Week Conservation Loss &amp; Budget Simplex</div>
+          <div class="eq-display">
             $$\min_{\mathbf{x}} \; \mathcal{L}(\mathbf{x}) = \sum_{t=0}^{T-1} \gamma^t L(t; \mathbf{x}) + P_{\mathrm{conc}}(\mathbf{x}_r, \mathbf{x}_d) + P_{\mathrm{overlap}}(\mathbf{h}_r, \mathbf{h}_d, \mathbf{u}_c)$$
             $$\text{s.t.} \quad c_r \|\mathbf{x}_r\|_1 + c_d \|\mathbf{x}_d\|_1 + c_c \|\mathbf{u}_c\|_1 + c_s s \le B$$
           </div>
-          <div class="equation-explanation">
-            <strong>Non-Convexity Proof:</strong> Restricting to a 1D slice along ranger home variable $z$ gives fire residual $g(z) = e^{-\sigma a z} + e^{-b z} - e^{-(\sigma a + b) z}$. Evaluating the second derivative shows $g''(0) = -2\sigma a b < 0$, while $g''(z) > 0$ for large $z$, proving that the objective changes sign and is fundamentally non-convex.
+          <div class="eq-note">
+            Barzilai-Borwein step sizes $\alpha_k = (\mathbf{s}_{k-1}^T \mathbf{s}_{k-1})/(\mathbf{s}_{k-1}^T \mathbf{y}_{k-1})$ with exact dual-bisection simplex projection in $O(N \log N)$ time.
           </div>
         </div>
 
-        <h5>3. Continuous SPG Relaxation &amp; Dual Simplex Projection</h5>
         <p>
-          An exact branch-and-cut solve requires exploring $O(2^m N^3)$ combinations for $m \approx 2n+c \approx 2448$ variables, which is computationally intractable. We solve the continuous relaxation via Spectral Projected Gradient (SPG) descent with Barzilai-Borwein adaptive step sizes:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Spectral Step-Size Update &amp; Bisection Projection</div>
-          <div class="equation-display">
-            $$\alpha_k = \frac{\mathbf{s}_{k-1}^T \mathbf{s}_{k-1}}{\mathbf{s}_{k-1}^T \mathbf{y}_{k-1}}, \qquad \mathbf{s}_{k-1} = \mathbf{x}_k - \mathbf{x}_{k-1}, \quad \mathbf{y}_{k-1} = \nabla\mathcal{L}_k - \nabla\mathcal{L}_{k-1}$$
-            $$\mathbf{x}_{k+1} = \mathcal{P}_{\Omega} \big(\mathbf{x}_k - \alpha_k \nabla\mathcal{L}(\mathbf{x}_k)\big)$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Simplex Projection:</strong> Projection onto the budget simplex $\mathcal{P}_\Omega$ is evaluated at each iteration in $O(N \log N)$ time using an exact dual-variable bisection search: $x_i = \mathrm{clip}(y_i - \lambda^* c_i, 0, u_i)$ with $\sum c_i x_i = B$.
-          </div>
-        </div>
-
-        <h5>4. Largest-Remainder Rounding &amp; 99.08% Optimality Certificate</h5>
-        <p>
-          The continuous minimizer $\mathbf{x}^*$ is converted to a discrete operational deployment via largest-remainder rounding: decision variables are floored to integers, and residual budget is incrementally allocated to candidate cells sorted by descending fractional remainder. This provides an explicit optimality certificate:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Integrality Gap &amp; Performance Metrics</div>
-          <div class="equation-display">
-            $$\delta = \frac{\mathcal{L}(\hat{\mathbf{x}}) - \mathcal{L}^*}{\mathcal{L}^*} \times 100\% = 0.925\% \implies 99.08\%\text{-optimal}$$
-            $$\Delta \mathcal{L} = -40.3\% \quad (L_{S1} = 3.282 \text{ vs } L_{S0} = 5.499), \quad \text{Coverage} = 92.3\%\text{ weighted}$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Final Deployment:</strong> Commits 104 employed rangers (74 on active duty at any time under a 5-day cycle), 211 drones supported by 43 operators, 468 camera traps installed at waterholes, and 1 Planet SuperDove satellite footprint covering 594 cells, utilizing 99.6% of the NAD 2,376,923 weekly budget.
-          </div>
-        </div>
-
-        <h5>5. Monte Carlo Stability &amp; Reserve Portability</h5>
-        <p>
-          Across 60 stochastic Monte Carlo simulation runs and 14 scenario perturbations (varying budget by $\pm 10\%$, drone costs by $+50\%$, and patrol schedules), the spatial deployment pattern proved structurally invariant: resources consistently concentrate along boundary infiltration corridors and central waterhole clusters. The mathematical architecture was also demonstrated portable to Yellowstone National Park and Kakadu National Park.
+          Largest-remainder rounding yields an integrality gap $\delta = 0.925\%$ (99.08% optimal), deploying 104 rangers (74 active under a 5-day cycle), 211 drones (43 operators), 468 camera traps, and 1 Planet SuperDove pass covering 594 cells under a NAD 2,376,923 weekly budget (99.6% utilized; 86.6% raw coverage, 92.3% ecologically weighted).
         </p>
       </div>
     </details>
+
+    <div id="viewer-im2c" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Etosha Conservation Resource Allocation &middot; IM&sup2;C 2026 &middot; Bindra et al.</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/im2c-etosha-conservation.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-im2c')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/im2c-etosha-conservation.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/im2c-etosha-conservation.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 
-  <!-- 10. BBLC 2026: PROTON SCATTERING (RUNNERS-UP) -->
-  <article class="entry" data-group="competitions" data-category="physics">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Physics</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-status">Runners-Up &middot; BBLC 2026</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Medical Physics &amp; Beamlines</span>
-      </div>
-      <span class="entry-date">2026</span>
+  <!-- 3. BBLC 2026: RUNNERS-UP -->
+  <article class="entry" data-section="competitions" data-category="physics">
+    <div class="entry-meta">
+      <span class="entry-tag">Physics</span>
+      <span class="entry-sep">/</span>
+      <span class="entry-status">Runners-Up, BBLC (2026)</span>
+      <span class="entry-sep">/</span>
+      <span>Medical Physics</span>
     </div>
-
     <h3 class="entry-title">Turning Proton Scattering into a Second Imaging Signal for Safer Range Decisions in Proton Therapy</h3>
-    <p class="entry-authors">Rizul Garg, Yash Varshney, Tranav Tyagi &amp; Anshveer Bindra &middot; <span class="entry-venue">Bose Beamline Challenge (BBLC, 2026) &mdash; Runners-Up</span></p>
-
+    <div class="entry-authors">Rizul Garg, Yash Varshney, Tranav Tyagi, Anshveer Bindra</div>
     <p class="entry-abstract">
-      A simulation-backed beamline study authored for the Bose Beamline Challenge (BBLC / CERN BL4S analogue, Team &sigma; scanner), awarded Runners-Up. While proton therapy exploits the Bragg peak for localized tumor destruction, treatment planning relies on water-equivalent path length (WEPL) from Bethe-Bloch energy loss, where different biological tissues can be nearly degenerate. We invert the conventional paradigm&mdash;which treats Multiple Coulomb Scattering (MCS) as noise to suppress&mdash;by demonstrating that scattering width encodes radiation length $X_0$. Evaluating a near-degenerate polymer pair (PVC and PEEK, differing in WEPL by only $0.175\%$), our Geant4 11.4.0 Monte Carlo simulation across 100,000 protons through a 4-plane Delay Wire Chamber (DWC) tracking telescope proves an air-subtracted variance ratio of $1.683$, achieving a statistical separation of $11.8\sigma$ ($> 4\times$ the $1\text{ mrad}$ detector angular resolution) to resolve material ambiguities and shrink treatment margins.
+      A simulation-backed beamline proposal for the Bose Beamline Challenge (BBLC / CERN BL4S analogue, Team &sigma; scanner; runners-up). Proton therapy planning relies on water-equivalent path length (WEPL) from Bethe-Bloch energy loss, where distinct tissues can be nearly degenerate. Treating Multiple Coulomb Scattering (MCS) width as an orthogonal signal encoding radiation length $X_0$, our Geant4 11.4.0 simulation of 100,000 protons through a 4-plane Delay Wire Chamber telescope separates a near-degenerate polymer pair (PVC vs. PEEK, differing in WEPL by $0.175\%$) with an air-subtracted variance ratio of $1.683$ and $11.8\sigma$ statistical separation.
     </p>
-
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('papers/bblc-proton-scattering.pdf', 'Turning Proton Scattering into a Second Imaging Signal — BBLC 2026')">PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/bblc-proton-scattering.pdf" target="_blank" rel="noopener">Open in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="papers/bblc-proton-scattering.pdf" download>Download</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-bblc')">View Derivation &amp; Data &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-bblc')">
+        <span>Read inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="papers/bblc-proton-scattering.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="action-link" href="papers/bblc-proton-scattering.pdf" download>Download</a>
     </div>
 
-    <details class="derivation" id="deriv-bblc">
-      <summary><span>Highland Scattering Physics, Geant4 Setup &amp; Feasibility</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>1. The Clinical Bragg Peak and the Stopping-Power Blindspot</h4>
-        <p>
-          Proton radiotherapy achieves superior sparing of distal healthy tissues compared to conventional X-rays because protons exhibit an inverted depth-dose profile terminating in a steep Bragg peak. However, converting patient CT images into proton stopping powers introduces a $3.5\% + 1\text{ mm}$ range uncertainty budget. Standard transmission proton radiography (pCT) measures water-equivalent path length (WEPL) via Bethe-Bloch energy loss, but two distinct tissues can share identical stopping powers while differing fundamentally in elemental composition.
-        </p>
-
-        <h5>2. Multiple Coulomb Scattering and the Highland-Lynch-Dahl Formula</h5>
-        <p>
-          Rather than discarding angular deflections as noise, we treat multiple Coulomb scattering (MCS) as a secondary, orthogonal diagnostic signal. While electronic stopping power scales predominantly with electron density $\rho_e$, Coulomb deflections in the nuclear field scale inversely with radiation length $X_0$:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Highland Scattering Width &amp; Measured Discrimination</div>
-          <div class="equation-display">
+    <details class="analysis-drawer">
+      <summary>
+        <span>Technical notes, Highland scaling &amp; Geant4 verification</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Multiple Coulomb Scattering &amp; Highland-Lynch-Dahl Scaling</h4>
+        <div class="eq-block">
+          <div class="eq-label">Scattering Width &amp; Measured Polymer Discrimination</div>
+          <div class="eq-display">
             $$\theta_0 = \frac{13.6\text{ MeV}}{\beta p c} \sqrt{\frac{x}{X_0}} \left[ 1 + 0.038 \ln\left(\frac{x}{X_0}\right) \right]$$
-            $$\theta_{\mathrm{RMS,tr}}(\text{PVC}) - \theta_{\mathrm{RMS,tr}}(\text{PEEK}) = 4.31\text{ mrad}, \qquad \mathrm{CNR} = 11.8\sigma$$
+            $$\frac{\Delta \sigma_\theta^2(\text{PVC})}{\Delta \sigma_\theta^2(\text{PEEK})} = 1.683, \qquad \theta_{\mathrm{RMS,tr}}(\text{PVC}) - \theta_{\mathrm{RMS,tr}}(\text{PEEK}) = 4.31\text{ mrad} \;\; (11.8\sigma)$$
           </div>
-          <div class="equation-explanation">
-            <strong>Symbol Key:</strong> $\beta = v/c$ and $p = 0.7\text{ GeV/c}$ ($T \approx 232\text{ MeV}$) are the proton velocity and momentum, $x = 5\text{ cm}$ is insert thickness, and $X_0$ is material radiation length ($18.2\text{ cm}$ for PVC with $Z=17$ vs. $31.4\text{ cm}$ for PEEK with $Z_{\max}=8$).
+          <div class="eq-note">
+            At $p = 0.7\text{ GeV/c}$ ($T \approx 232\text{ MeV}$) and insert thickness $x = 5\text{ cm}$, chlorine ($Z=17$) in PVC drops $X_0$ to $18.20\text{ cm}$ vs. $31.41\text{ cm}$ for PEEK.
           </div>
         </div>
 
-        <h5>3. Beamline Instrumentation and Rotatable Phantom Design</h5>
         <p>
-          The proposed experimental setup at the Bose Beamline Challenge facility consists of an entrance scintillation trigger and threshold Cherenkov veto (suppressing relativistic leptons and pions), a four-plane Delay Wire Chamber (DWC) tracking telescope ($10 \times 10\text{ cm}^2$ active area, $300\ \mu\text{m}$ spatial resolution, $60\text{ cm}$ lever arms upstream and downstream), and a rotatable cylindrical polymethyl-methacrylate (PMMA, $\varnothing 10\text{ cm} \times 5\text{ cm}$) phantom with four $2\text{ cm}$ cylindrical inserts (PVC, PEEK, Al, and PMMA). The combined tracker angular resolution is $\sim 1\text{ mrad}$, well below the $4.31\text{ mrad}$ PVC&ndash;PEEK separation signal.
+          Modeled with Geant4 11.4.0 (<code>FTFP_BERT</code> with <code>G4EmStandardPhysics_option4</code>, $0.1\text{ mm}$ cuts) across 100,000 protons in a 4-plane DWC tracking telescope ($10 \times 10\text{ cm}^2$, $300\ \mu\text{m}$ spatial resolution, $\sim 1\text{ mrad}$ angular resolution). Only $N_{\text{req}} = 339$ tracks are needed for $5\sigma$ separation (~2,400 clean tracks available at 81% acceptance).
         </p>
-
-        <h5>4. Geant4 11.4.0 Monte Carlo Verification &amp; Statistical Feasibility</h5>
-        <p>
-          Full-scale Monte Carlo simulation with Geant4 11.4.0 (<span class="mono">FTFP_BERT</span> physics list with <span class="mono">G4EmStandardPhysics_option4</span> and $0.1\text{ mm}$ production cuts) across 100,000 incident protons confirms the theoretical prediction:
-        </p>
-        <div class="equation-box">
-          <div class="equation-label">Differential Variance Ratio &amp; Statistical Feasibility</div>
-          <div class="equation-display">
-            $$\Delta \sigma_\theta^2(\text{mat}) = \sigma_{\theta,\text{mat}}^2 - \sigma_{\theta,\text{air}}^2 \implies \frac{\Delta \sigma_\theta^2(\text{PVC})}{\Delta \sigma_\theta^2(\text{PEEK})} = 1.683$$
-            $$N_{\text{req}} = 339 \text{ tracks for } 5\sigma \text{ separation} \quad (\text{Available: } \approx 2,400 \text{ clean tracks})$$
-          </div>
-          <div class="equation-explanation">
-            <strong>Clinical Translation:</strong> Truncated 90th-percentile RMS angles filter out rare wide-angle hadronic scatters, preserving the Coulomb-dominated Gaussian core. Even after accounting for detector acceptance ($81\%$) and insert geometry, the $11.8\sigma$ full-dataset separation provides a $7\times$ safety margin above the $5\sigma$ discovery threshold.
-          </div>
-        </div>
       </div>
     </details>
+
+    <div id="viewer-bblc" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>Turning Proton Scattering into a Second Imaging Signal &middot; BBLC 2026 (Runners-Up)</span>
+        <div class="viewer-bar-actions">
+          <a href="papers/bblc-proton-scattering.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-bblc')">Close &times;</button>
+        </div>
+      </div>
+      <object data="papers/bblc-proton-scattering.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="papers/bblc-proton-scattering.pdf">Download PDF</a>.</p>
+      </object>
+    </div>
   </article>
 </section>
 
-<!-- ======================================================================
-     SECTION III: MUSIC (SCORE CATALOG)
-     ====================================================================== -->
-<section id="music" class="content-section" data-section="music">
-  <div class="section-header">
-    <div class="section-index">Chamber score &amp; recording</div>
+<!-- ========================================================================
+     SECTION III: MUSIC (1 CHAMBER WORK)
+     ======================================================================== -->
+<section id="music" class="catalog-section" data-section="music">
+  <div class="catalog-section-head">
     <h2>Music</h2>
-    <p>Original chamber composition applying modular interval equivalence classes to four-part string counterpoint.</p>
+    <span class="catalog-section-note">1 Score &amp; Recording &middot; Chamber Catalog</span>
   </div>
 
-  <article class="entry" data-group="music" data-category="music">
-    <div class="entry-meta-top">
-      <div class="entry-taxonomy">
-        <span class="entry-tag">Chamber Score</span>
-        <span class="sep">&middot;</span>
-        <span class="entry-discipline">Two Violins, Viola, Violoncello &middot; 2 Movements</span>
-      </div>
-      <span class="entry-date">2025</span>
+  <article class="entry" data-section="music" data-category="music">
+    <div class="entry-meta">
+      <span class="entry-tag entry-tag-music">Chamber Score</span>
+      <span class="entry-sep">/</span>
+      <span>Two Violins, Viola, Violoncello</span>
+      <span class="entry-sep">/</span>
+      <span>2 Movements</span>
+      <span class="entry-sep">/</span>
+      <span>2025</span>
     </div>
-
     <h3 class="entry-title">String Quartet in E minor, &ldquo;Future&rdquo;</h3>
-    <p class="entry-authors">Anshveer Bindra &middot; <span class="entry-venue">Andante into Adagio &middot; Score &amp; Recording (2025)</span></p>
-
+    <div class="entry-authors">Anshveer Bindra &middot; Andante &ndash; Adagio</div>
     <p class="entry-abstract">
-      A classical two-movement chamber quartet (<em>Andante</em> into <em>Adagio</em>) structured on an algebraic interval system over modular residue classes. Relative interval distances are generated by integer sequences reduced modulo 7 or 11, while four-part counterpoint, voice-leading, and rhythm are shaped by composer agency&mdash;culminating in a deliberate sequence break at measure 27 to voice an authentic classical cadence in E minor.
+      A two-movement chamber quartet structured on an algebraic interval system over modular residue classes. Relative interval distances are generated by integer sequences reduced modulo 7 or 11 under directional and complementary equivalence axioms, while four-part counterpoint, register, and rhythm remain compositional choices—culminating in a deliberate break from the sequence at measure 27 to cadence in E minor.
     </p>
 
-    <!-- Recording -->
-    <div class="score-audio">
-      <div class="score-audio-header">
-        <span class="score-audio-title">Full Recording &mdash; <em>Andante</em> into <em>Adagio</em></span>
-        <span class="score-audio-meta">MP3 &middot; ~3 min</span>
+    <div class="audio-panel">
+      <div class="audio-panel-head">
+        <span class="audio-panel-title">Recording &mdash; Andante into Adagio</span>
+        <span class="audio-panel-meta">MP3 &middot; ~3 min</span>
       </div>
-      <audio controls class="styled-player" preload="metadata" src="music/quartet-future.mp3">
-        Audio playback unavailable. <a href="music/quartet-future.mp3">Download recording</a>.
+      <audio controls preload="metadata" src="music/quartet-future.mp3">
+        Audio playback unsupported. <a href="music/quartet-future.mp3">Download recording</a>.
       </audio>
     </div>
 
-    <!-- Modular Interval Generator -->
-    <div class="modular-generator">
-      <h4 class="generator-title">Modular Interval Generator</h4>
+    <div class="generator-panel">
+      <div class="generator-title">Modular Interval Generator</div>
       <p class="generator-caption">
-        Synthesizes a single voice line starting on E4 by sampling strictly from each sequence term's modular equivalence class $\mathcal{E}(a) = \{\pm a, \pm(m - a)\}$ and octave extensions under Fuxian voice-leading weights.
+        Generates and synthesizes an eight-step melodic line from E4 using only the modular equivalence class $\mathcal{E}(a) = \{\pm a, \pm(m-a)\}$ and octave extensions under voice-leading constraints.
       </p>
-      <div class="synth-controls">
+      <div class="generator-controls">
         <label>Sequence
           <select id="seq">
             <option value="fib">Fibonacci (1, 1, 2, 3, 5, 8, ...)</option>
@@ -2132,262 +2030,219 @@ dialog.pdf-modal::backdrop {
         </label>
         <label>Modulus
           <select id="mod">
-            <option value="7">7 (Diatonic, E minor)</option>
-            <option value="11">11 (Chromatic pitch space)</option>
+            <option value="7">7 (E natural minor)</option>
+            <option value="11">11 (Chromatic)</option>
           </select>
         </label>
-        <button class="synth-btn" id="play" type="button">Generate &amp; Play</button>
+        <button class="generator-play" id="play" type="button">Generate &amp; Play</button>
       </div>
-      <div id="out" class="synth-output"></div>
+      <div id="out" class="synth-output" aria-live="polite"></div>
     </div>
 
     <div class="entry-actions">
-      <button class="inline-action" type="button" onclick="openPdfModal('music/quartet-future-score.pdf', 'String Quartet in E minor, &ldquo;Future&rdquo; — Full Score')">Score PDF</button>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="music/quartet-future-score.pdf" target="_blank" rel="noopener">Open Score in New Tab</a>
-      <span class="sep">&middot;</span>
-      <a class="inline-action-muted" href="music/quartet-future.mp3" download>Download Audio</a>
-      <span class="sep">&middot;</span>
-      <button class="inline-action inline-action-muted" type="button" onclick="toggleDerivation('deriv-quartet')">View Theory &amp; Quotient Tables &darr;</button>
+      <button class="action-btn action-btn-primary" type="button" onclick="toggleViewer('viewer-quartet')">
+        <span>View score inline</span><span class="action-caret">&darr;</span>
+      </button>
+      <a class="action-link" href="music/quartet-future-score.pdf" target="_blank" rel="noopener">Open Score PDF</a>
+      <a class="action-link" href="music/quartet-future.mp3" download>Download Audio</a>
     </div>
 
-    <details class="derivation" id="deriv-quartet">
-      <summary><span>Theoretical System, Quotient Tables &amp; Measure 27 Analysis</span> <span class="drawer-arrow">&darr;</span></summary>
-      <div class="derivation-body">
-        <h4>The Compositional System: Modular Serialism &amp; Interval Equivalence</h4>
+    <details class="analysis-drawer">
+      <summary>
+        <span>Theoretical system, equivalence axioms &amp; worked trace</span>
+        <span class="summary-indicator"></span>
+      </summary>
+      <div class="analysis-body">
+        <h4>Modular Equivalence Axioms</h4>
         <p>
-          The quartet adapts the principles of musical serialism by deriving its pitch material from number-theoretic sequences, departing from classical twelve-tone technique in two foundational ways:
+          Each term $x_n$ of an integer sequence is reduced modulo $m$ ($a \equiv x_n \pmod m$, $a \in \{0, \dots, m-1\}$) to prescribe a relative interval distance rather than a fixed pitch class. Three axioms govern the resulting class:
         </p>
         <ul>
-          <li><strong>Relative intervals rather than absolute pitches:</strong> In traditional twelve-tone serialism (Schoenberg, Webern), the composer defines a rigid row of fixed pitch classes ($P_0, P_1, \dots, P_{11}$). Here, each sequence term $x_n$ dictates the <em>interval distance</em> to leap from the current note, leaving absolute pitch, register, and contour flexible.</li>
-          <li><strong>Deterministic integer sequences rather than tone rows:</strong> Interval distances are drawn from sequences such as the Fibonacci numbers ($1, 1, 2, 3, 5, 8, 13, 21, \dots$), primes, or polynomial sequences.</li>
+          <li><strong>Directional Invariance ($+a \equiv -a$):</strong> Rising or falling by $a$ steps realizes the same interval class. Consequently, classical serialist inversions collapse identically ($\mathcal{I}(+a) = -a \equiv +a$).</li>
+          <li><strong>Complementary Equivalence ($+a \equiv -(m - a)$):</strong> All four motions $\mathcal{E}(a) = \{\pm a, \pm(m - a)\}$ belong to the same equivalence class.</li>
+          <li><strong>Octave Equivalence ($a \equiv a + m$):</strong> Multiples of $m$ allow compound voicings across registers.</li>
         </ul>
 
-        <h5>1. The Three Equivalence Axioms</h5>
+        <h4>Modulo 7 Interval Classes (E Natural Minor)</h4>
         <p>
-          Each term is reduced modulo an integer $m$: $a \equiv x_n \pmod m$, with $a \in \{0, 1, \dots, m - 1\}$, subject to three symmetries:
+          With $1 = \text{E},\; 2 = \text{F}\sharp,\; 3 = \text{G},\; 4 = \text{A},\; 5 = \text{B},\; 6 = \text{C},\; 7 = \text{D}$, all integers partition into four classes:
         </p>
-        <ul>
-          <li><strong>Axiom I &mdash; Directional Invariance ($+a \equiv -a$):</strong> Stepping upward by $a$ and downward by $a$ represent the same interval class. Consequently, classical serialist inversion ($\mathcal{I}(+a) = -a \equiv +a$) collapses into the identity operation; Prime ($P$) and Inversion ($I$) coincide.</li>
-          <li><strong>Axiom II &mdash; Complementary Equivalence ($+a \equiv -(m - a)$):</strong> On a circular scale of $m$ notes, all four motions $\mathcal{E}(a) = \{+a, -a, +(m - a), -(m - a)\}$ belong to the exact same interval class.</li>
-          <li><strong>Axiom III &mdash; Octave Equivalence ($a \equiv a + m$):</strong> Adding or subtracting multiples of $m$ transposes intervals across octaves, permitting both close contrapuntal weaving and wide registral leaps.</li>
-        </ul>
-
-        <h5>2. Modulus 7 Partitioning (E Natural Minor)</h5>
-        <p>
-          Operating on the seven scale degrees of E natural minor ($1 = \text{E}, 2 = \text{F}\sharp, 3 = \text{G}, 4 = \text{A}, 5 = \text{B}, 6 = \text{C}, 7 = \text{D}$), all integers partition into four interval classes:
-        </p>
-        <div class="table-scroll">
-          <table class="method-table">
+        <div class="table-wrap">
+          <table class="catalog-table">
             <thead>
-              <tr>
-                <th>Interval Class</th>
-                <th>Residue $a$</th>
-                <th>Complement $m - a$</th>
-                <th>Equivalence Set $\mathcal{E}(a)$</th>
-                <th>Musical Function in E Minor</th>
-              </tr>
+              <tr><th>Class</th><th>$a$</th><th>$m-a$</th><th>Set $\mathcal{E}(a)$</th><th>Function</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Class 0</strong></td><td>$0$</td><td>$0$</td><td>$\{0\}$</td><td>Unison, repeated notes, pedal points</td></tr>
-              <tr><td><strong>Class 1</strong></td><td>$1$</td><td>$6$</td><td>$\{+1, -1, +6, -6\}$</td><td>Seconds and sevenths (stepwise voice-leading)</td></tr>
-              <tr><td><strong>Class 2</strong></td><td>$2$</td><td>$5$</td><td>$\{+2, -2, +5, -5\}$</td><td>Thirds and sixths (E&ndash;G, G&ndash;B, C&ndash;E)</td></tr>
-              <tr><td><strong>Class 3</strong></td><td>$3$</td><td>$4$</td><td>$\{+3, -3, +4, -4\}$</td><td>Fourths and fifths (E&ndash;B, A&ndash;E)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Under <strong>modulus 11</strong>, the chromatic pitch space partitions into eleven interval classes, yielding denser post-tonal counterpoint and harmonic friction.
-        </p>
-
-        <h5>3. Worked Trace: First Six Fibonacci Terms mod 7</h5>
-        <p>Starting from the tonic <strong>E4</strong>:</p>
-        <div class="table-scroll">
-          <table class="method-table">
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>$x_n$</th>
-                <th>$a$</th>
-                <th>$\mathcal{E}(a)$</th>
-                <th>Leap</th>
-                <th>Pitch</th>
-                <th>Function</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Start</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><strong>E4</strong></td><td>Tonic root</td></tr>
-              <tr><td>$n=1$</td><td>$1$</td><td>$1$</td><td>$\{\pm 1, \pm 6\}$</td><td>$+1$</td><td><strong>F&#9839;4</strong></td><td>Scalar step away from tonic</td></tr>
-              <tr><td>$n=2$</td><td>$1$</td><td>$1$</td><td>$\{\pm 1, \pm 6\}$</td><td>$+1$</td><td><strong>G4</strong></td><td>Minor third of E minor</td></tr>
-              <tr><td>$n=3$</td><td>$2$</td><td>$2$</td><td>$\{\pm 2, \pm 5\}$</td><td>$+2$</td><td><strong>B4</strong></td><td>Dominant fifth of E minor</td></tr>
-              <tr><td>$n=4$</td><td>$3$</td><td>$3$</td><td>$\{\pm 3, \pm 4\}$</td><td>$+3$</td><td><strong>E5</strong></td><td>Tonic octave</td></tr>
-              <tr><td>$n=5$</td><td>$5$</td><td>$5$</td><td>$\{\pm 2, \pm 5\}$</td><td>$-5$</td><td><strong>G4</strong></td><td>Descending tonic triad</td></tr>
-              <tr><td>$n=6$</td><td>$8$</td><td>$1$</td><td>$\{\pm 1, \pm 6\}$</td><td>$-1$</td><td><strong>F&#9839;4</strong></td><td>Neighbor tone toward cadence</td></tr>
+              <tr><td><strong>0</strong></td><td>$0$</td><td>$0$</td><td>$\{0\}$</td><td>Unison, repeated tones, pedal points</td></tr>
+              <tr><td><strong>1</strong></td><td>$1$</td><td>$6$</td><td>$\{\pm 1, \pm 6\}$</td><td>Seconds and sevenths (stepwise motion)</td></tr>
+              <tr><td><strong>2</strong></td><td>$2$</td><td>$5$</td><td>$\{\pm 2, \pm 5\}$</td><td>Thirds and sixths (triadic harmony)</td></tr>
+              <tr><td><strong>3</strong></td><td>$3$</td><td>$4$</td><td>$\{\pm 3, \pm 4\}$</td><td>Fourths and fifths (structural consonances)</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h5>4. Polyphony &amp; the Cadential Break at Measure 27</h5>
+        <h4>Worked Fibonacci Trace (Starting on E4)</h4>
+        <div class="table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr><th>$n$</th><th>$x_n$</th><th>mod 7</th><th>Leap</th><th>Pitch</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><strong>E4</strong> (1)</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>$+1$</td><td>F&#9839;4 (2)</td></tr>
+              <tr><td>2</td><td>1</td><td>1</td><td>$+1$</td><td>G4 (3)</td></tr>
+              <tr><td>3</td><td>2</td><td>2</td><td>$+2$</td><td>B4 (5)</td></tr>
+              <tr><td>4</td><td>3</td><td>3</td><td>$+3$</td><td><strong>E5</strong> (1)</td></tr>
+              <tr><td>5</td><td>5</td><td>5</td><td>$-5$</td><td>G4 (3)</td></tr>
+              <tr><td>6</td><td>8</td><td>1</td><td>$-1$</td><td>F&#9839;4 (2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Measure 27</h4>
         <p>
-          The sequence provides the pitch-interval scaffolding, while contrapuntal distribution across Violin I, Violin II, Viola, and Violoncello, rhythmic pacing, dynamics, and articulation remain purely compositional decisions. At <strong>measure 27</strong>, the quartet intentionally breaks the mathematical sequence to voice an authentic classical cadence in E minor, releasing the tension of the opening <em>Andante</em> and inaugurating the chorale-like <em>Adagio</em>.
+          At measure 27 of the opening <em>Andante</em>, the strict sequence rule is suspended to voice an authentic cadence in E minor, releasing the accumulated contrapuntal tension and leading into the <em>Adagio</em>.
         </p>
       </div>
     </details>
+
+    <div id="viewer-quartet" class="inline-viewer">
+      <div class="viewer-bar">
+        <span>String Quartet in E minor, &ldquo;Future&rdquo; (Score) &middot; Anshveer Bindra</span>
+        <div class="viewer-bar-actions">
+          <a href="music/quartet-future-score.pdf" target="_blank" rel="noopener">Open in new tab &rarr;</a>
+          <button class="viewer-close" type="button" onclick="toggleViewer('viewer-quartet')">Close &times;</button>
+        </div>
+      </div>
+      <object data="music/quartet-future-score.pdf" type="application/pdf">
+        <p class="viewer-fallback">Inline rendering unavailable. <a href="music/quartet-future-score.pdf">Download Score PDF</a>.</p>
+      </object>
+    </div>
   </article>
 </section>
 
 </main>
 
-<!-- ======================================================================
-     SHARED PDF MODAL VIEWER (<dialog>)
-     ====================================================================== -->
-<dialog id="pdf-modal" class="pdf-modal" aria-label="PDF Document Viewer">
-  <div class="pdf-modal-inner">
-    <div class="pdf-modal-bar">
-      <span id="pdf-modal-title" class="pdf-modal-title">Document</span>
-      <div class="pdf-modal-actions">
-        <a id="pdf-modal-open" href="#" target="_blank" rel="noopener">Open in New Tab &nearr;</a>
-        <span class="sep">&middot;</span>
-        <a id="pdf-modal-download" href="#" download>Download</a>
-        <button type="button" class="pdf-modal-close" onclick="closePdfModal()">Close &times;</button>
-      </div>
-    </div>
-    <iframe id="pdf-modal-frame" class="pdf-modal-frame" title="PDF Preview" src="about:blank"></iframe>
-  </div>
-</dialog>
-
-<!-- ======================================================================
-     FOOTER
-     ====================================================================== -->
 <footer class="site-footer">
-  <div class="wrap footer-row">
+  <div class="wrap footer-inner">
     <div><strong>Anshveer Bindra</strong> &middot; Oberoi International School JVLR, Mumbai</div>
-    <div><a href="#top">Back to top &uarr;</a></div>
+    <div><a href="#top">Top &uarr;</a></div>
   </div>
 </footer>
 
-<!-- ======================================================================
-     SCRIPTS: THEME, FILTERING, MODAL PDF VIEWER, & MODULAR INTERVAL GENERATOR
-     ====================================================================== -->
 <script>
-/* Theme toggle: Light (default archival paper) & Dark (matte charcoal) */
-function setTheme(theme, save) {
-  var root = document.documentElement;
-  var icon = document.getElementById('theme-icon');
-  var text = document.getElementById('theme-text');
-  var metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (theme === 'dark') {
-    root.setAttribute('data-theme', 'dark');
-    if (icon) icon.textContent = '\u2600';
-    if (text) text.textContent = 'Light';
-    if (metaTheme) metaTheme.setAttribute('content', '#0F1217');
-  } else {
-    root.removeAttribute('data-theme');
-    if (icon) icon.textContent = '\u263E';
-    if (text) text.textContent = 'Dark';
-    if (metaTheme) metaTheme.setAttribute('content', '#F4F5F7');
+// Theme management (Light / Dark, localStorage + prefers-color-scheme)
+(function () {
+  var sunSvg = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  var moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+  function applyTheme(theme, save) {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var icon = document.getElementById('theme-icon');
+    var label = document.getElementById('theme-label');
+    var meta = document.getElementById('meta-theme-color');
+
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      if (icon) icon.innerHTML = sunSvg;
+      if (label) label.textContent = 'Light';
+      if (btn) btn.setAttribute('aria-label', 'Switch to light theme');
+      if (meta) meta.setAttribute('content', '#141413');
+    } else {
+      root.removeAttribute('data-theme');
+      if (icon) icon.innerHTML = moonSvg;
+      if (label) label.textContent = 'Dark';
+      if (btn) btn.setAttribute('aria-label', 'Switch to dark theme');
+      if (meta) meta.setAttribute('content', '#f9f8f5');
+    }
+    if (save) {
+      try { localStorage.setItem('site-theme', theme); } catch (e) {}
+    }
   }
-  if (save) {
-    try { localStorage.setItem('site-theme', theme); } catch (e) {}
+
+  var initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initial, false);
+
+  window.toggleTheme = function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  };
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      try {
+        if (!localStorage.getItem('site-theme')) {
+          applyTheme(e.matches ? 'dark' : 'light', false);
+        }
+      } catch (err) {}
+    });
   }
-}
+})();
 
-function initTheme() {
-  var saved = null;
-  try { saved = localStorage.getItem('site-theme'); } catch (e) {}
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(saved || (prefersDark ? 'dark' : 'light'), false);
-}
-
-function toggleTheme() {
-  var current = document.documentElement.getAttribute('data-theme');
-  setTheme(current === 'dark' ? 'light' : 'dark', true);
-}
-
-initTheme();
-
-/* Archive filtering */
+// Filter archive by section or discipline
 function filterArchive(filter, btn) {
-  document.querySelectorAll('.filter-btn').forEach(function (b) {
-    b.classList.remove('active');
-  });
+  var buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(function (b) { b.classList.remove('active'); });
   if (btn) btn.classList.add('active');
 
-  var sections = document.querySelectorAll('main .content-section');
+  var sections = document.querySelectorAll('.catalog-section');
   sections.forEach(function (section) {
-    var secId = section.getAttribute('data-section');
+    var secName = section.getAttribute('data-section');
     var entries = section.querySelectorAll('.entry');
-    var seriesNotes = section.querySelectorAll('.series-note');
+    var seriesGroups = section.querySelectorAll('.series-group');
     var visibleCount = 0;
 
     entries.forEach(function (entry) {
-      var group = entry.getAttribute('data-group');
       var cat = entry.getAttribute('data-category');
-      var match = (filter === 'all') || (filter === group) || (filter === cat);
-      entry.style.display = match ? '' : 'none';
-      if (match) visibleCount++;
+      var show = (filter === 'all') || (filter === secName) || (filter === cat);
+      entry.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
     });
 
-    seriesNotes.forEach(function (note) {
-      var group = note.getAttribute('data-group');
-      var cat = note.getAttribute('data-category');
-      var match = (filter === 'all') || (filter === group) || (filter === cat);
-      note.style.display = match ? '' : 'none';
+    seriesGroups.forEach(function (group) {
+      var anyVisible = Array.prototype.some.call(group.querySelectorAll('.entry'), function (e) {
+        return e.style.display !== 'none';
+      });
+      group.style.display = anyVisible ? '' : 'none';
     });
 
-    var showSection = (visibleCount > 0) || (filter === secId);
-    section.style.display = showSection ? '' : 'none';
+    section.style.display = visibleCount > 0 ? '' : 'none';
   });
 }
 
-/* Derivation drawer shortcut */
-function toggleDerivation(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.open = !el.open;
-  if (el.open) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function resetAndJump(sectionId) {
+  var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+  filterArchive('all', allBtn);
+  var target = document.getElementById(sectionId);
+  if (target) {
+    setTimeout(function () {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }, 20);
   }
 }
 
-/* Shared PDF modal viewer (<dialog>) */
-var pdfModal = document.getElementById('pdf-modal');
-var pdfFrame = document.getElementById('pdf-modal-frame');
-var pdfTitle = document.getElementById('pdf-modal-title');
-var pdfOpen = document.getElementById('pdf-modal-open');
-var pdfDownload = document.getElementById('pdf-modal-download');
-
-function openPdfModal(url, title) {
-  if (!pdfModal || typeof pdfModal.showModal !== 'function') {
-    window.open(url, '_blank', 'noopener');
-    return;
+// Inline PDF viewer toggle
+function toggleViewer(id) {
+  var viewer = document.getElementById(id);
+  if (!viewer) return;
+  var isActive = viewer.classList.toggle('active');
+  var btn = document.querySelector('button[onclick*="' + id + '"]');
+  if (btn) {
+    var caret = btn.querySelector('.action-caret');
+    if (caret) caret.style.transform = isActive ? 'rotate(180deg)' : 'rotate(0deg)';
   }
-  pdfTitle.innerHTML = title;
-  pdfOpen.href = url;
-  pdfDownload.href = url;
-  pdfFrame.src = url;
-  pdfModal.showModal();
+  if (isActive) {
+    setTimeout(function () {
+      viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 40);
+  }
 }
 
-function closePdfModal() {
-  if (!pdfModal) return;
-  pdfModal.close();
-}
-
-if (pdfModal) {
-  pdfModal.addEventListener('close', function () {
-    pdfFrame.src = 'about:blank';
-  });
-  pdfModal.addEventListener('click', function (e) {
-    if (e.target === pdfModal) closePdfModal();
-  });
-}
-
-/* Web Audio API Modular Interval Generator */
+// Modular Interval Generator (Web Audio API)
 (function () {
-  var A = [0, 2, 3, 5, 7, 8, 10]; // E natural minor scale degrees relative to E:
-  // E=0 (MIDI 64), F#=2 (66), G=3 (67), A=5 (69), B=7 (71), C=8 (72), D=10 (74)
-  var NM = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var A = [0, 2, 3, 5, 7, 8, 10]; // E natural minor scale degrees relative to E
+  var NM = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
   function getSeqTerms(type) {
     switch (type) {
@@ -2409,7 +2264,7 @@ if (pdfModal) {
     if (m === 7) {
       var o = Math.floor(pos / 7);
       var d = ((pos % 7) + 7) % 7;
-      return 64 + 12 * o + A[d];
+      return 64 + 12 * o + A[d]; // 64 = E4
     }
     return 64 + pos;
   }
@@ -2418,7 +2273,6 @@ if (pdfModal) {
   function playStringPhrase(notes) {
     if (!(window.AudioContext || window.webkitAudioContext)) return;
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
     var startTime = ctx.currentTime + 0.05;
     var noteDuration = 0.44;
 
@@ -2537,7 +2391,6 @@ if (pdfModal) {
       });
 
       var isLast = (idx === N - 1);
-
       var scores = options.map(function (opt) {
         var step = opt[0];
         var candPos = pos + step;
@@ -2574,11 +2427,8 @@ if (pdfModal) {
         }
 
         if (isLast) {
-          if (isTonic(candPos, m)) {
-            score += 4.0;
-          } else if (isTriad(candPos, m)) {
-            score += 2.0;
-          }
+          if (isTonic(candPos, m)) score += 4.0;
+          else if (isTriad(candPos, m)) score += 2.0;
         }
 
         return score;
@@ -2616,10 +2466,9 @@ if (pdfModal) {
     }).join('') + '</tr>';
 
     var noteNames = notes.map(function (n) { return NM[n % 12] + (Math.floor(n / 12) - 1); });
-    var pitchCells = noteNames.slice(1).map(function (p) { return '<td>' + p + '</td>'; }).join('');
-    rows += '<tr class="pitch-row"><th>Pitch</th>' + pitchCells + '</tr>';
+    rows += '<tr class="pitch-row"><th>Pitch</th>' + noteNames.slice(1).map(function (p) { return '<td>' + p + '</td>'; }).join('') + '</tr>';
 
-    var pills = noteNames.map(function (name, idx) {
+    var line = noteNames.map(function (name, idx) {
       var isTonicNote = (name === 'E3' || name === 'E4' || name === 'E5');
       var html = '<span class="prog-note' + (isTonicNote ? ' tonic' : '') + '">' + name + '</span>';
       return idx === 0 ? html : '<span class="prog-arrow">&rarr;</span>' + html;
@@ -2628,11 +2477,8 @@ if (pdfModal) {
     var out = document.getElementById('out');
     if (out) {
       out.innerHTML =
-        '<div class="table-scroll" style="margin:0;"><table class="synth-table">' + rows + '</table></div>' +
-        '<div class="synth-progression">' +
-          '<span class="synth-progression-label">Line:</span>' +
-          pills +
-        '</div>';
+        '<div style="overflow-x:auto;"><table class="synth-table">' + rows + '</table></div>' +
+        '<div class="synth-progression"><span class="synth-progression-label">Line:</span>' + line + '</div>';
     }
 
     playStringPhrase(notes);

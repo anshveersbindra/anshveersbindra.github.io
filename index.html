@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="shortcut icon" href="favicon.ico">
-<meta name="theme-color" content="#f9f8f5" id="meta-theme-color">
+<meta name="theme-color" content="#f8f6f0" id="meta-theme-color">
 
 <!-- Apply saved or system theme before first paint -->
 <script>
@@ -51,17 +51,30 @@
    PRINT-INSPIRED DUAL-THEME PALETTE (NO SHADOWS, NO GRADIENTS, NO PILLS)
    ========================================================================== */
 :root {
-  --bg: #f9f8f5;
-  --surface: #f2f0ea;
-  --surface-hover: #eae6dd;
+  --bg: #f8f6f0;
+  --surface: #f1ede3;
+  --surface-hover: #e8e3d6;
   --ink: #1a1917;
   --ink-secondary: #3d3b35;
   --ink-muted: #65625a;
-  --rule: #d9d4c8;
-  --rule-strong: #b6afa0;
-  --accent: #1d3557;
-  --accent-hover: #10223a;
-  --music-accent: #7a4419;
+  --rule: #d9d3c5;
+  --rule-strong: #b6ae9e;
+  --accent: #1b3b6f;
+  --accent-hover: #102446;
+  --accent-tint: rgba(27, 59, 111, 0.055);
+
+  /* Scholarly Discipline Accents */
+  --astro: #1b4d89;
+  --astro-tint: rgba(27, 77, 137, 0.055);
+  --math: #136a54;
+  --math-tint: rgba(19, 106, 84, 0.055);
+  --physics: #7e263d;
+  --physics-tint: rgba(126, 38, 61, 0.055);
+  --music-accent: #a35a18;
+  --music-tint: rgba(163, 90, 24, 0.06);
+
+  --entry-accent: var(--accent);
+  --entry-tint: var(--accent-tint);
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -70,19 +83,47 @@
 }
 
 [data-theme="dark"] {
-  --bg: #141413;
-  --surface: #1d1c1a;
-  --surface-hover: #262522;
-  --ink: #e8e4dc;
-  --ink-secondary: #c1bcb2;
-  --ink-muted: #938e84;
-  --rule: #2e2d29;
-  --rule-strong: #46443e;
-  --accent: #8fb2d9;
-  --accent-hover: #b4cde8;
-  --music-accent: #d9a06a;
+  --bg: #131416;
+  --surface: #1b1d20;
+  --surface-hover: #24262b;
+  --ink: #eae6de;
+  --ink-secondary: #c2bdb3;
+  --ink-muted: #949087;
+  --rule: #2d3035;
+  --rule-strong: #43474f;
+  --accent: #7ca5cf;
+  --accent-hover: #9fc0e2;
+  --accent-tint: rgba(124, 165, 207, 0.09);
+
+  /* Scholarly Discipline Accents (Dark Mode) */
+  --astro: #7aaad8;
+  --astro-tint: rgba(122, 170, 216, 0.09);
+  --math: #6ec7a8;
+  --math-tint: rgba(110, 199, 168, 0.09);
+  --physics: #e0879c;
+  --physics-tint: rgba(224, 135, 156, 0.09);
+  --music-accent: #e6ab6e;
+  --music-tint: rgba(230, 171, 110, 0.09);
 
   color-scheme: dark;
+}
+
+/* Per-entry discipline color assignment */
+[data-category="astrophysics"] {
+  --entry-accent: var(--astro);
+  --entry-tint: var(--astro-tint);
+}
+[data-category="mathematics"] {
+  --entry-accent: var(--math);
+  --entry-tint: var(--math-tint);
+}
+[data-category="physics"] {
+  --entry-accent: var(--physics);
+  --entry-tint: var(--physics-tint);
+}
+[data-category="music"] {
+  --entry-accent: var(--music-accent);
+  --entry-tint: var(--music-tint);
 }
 
 /* ==========================================================================
@@ -169,7 +210,8 @@ code {
    MASTHEAD
    ========================================================================== */
 .masthead {
-  padding: 56px 0 36px;
+  border-top: 3px solid var(--accent);
+  padding: 52px 0 36px;
 }
 
 .masthead-grid {
@@ -194,7 +236,7 @@ code {
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--accent);
   margin-bottom: 6px;
 }
 
@@ -326,6 +368,22 @@ code {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
+.filter-btn[data-filter="astrophysics"].active {
+  color: var(--astro);
+  border-bottom-color: var(--astro);
+}
+.filter-btn[data-filter="mathematics"].active {
+  color: var(--math);
+  border-bottom-color: var(--math);
+}
+.filter-btn[data-filter="physics"].active {
+  color: var(--physics);
+  border-bottom-color: var(--physics);
+}
+.filter-btn[data-filter="music"].active {
+  color: var(--music-accent);
+  border-bottom-color: var(--music-accent);
+}
 
 .theme-btn {
   appearance: none;
@@ -368,7 +426,7 @@ main {
 
 .catalog-section-head {
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--accent);
   margin-bottom: 8px;
   display: flex;
   align-items: baseline;
@@ -381,6 +439,15 @@ main {
   font-size: 1.75rem;
   font-weight: 500;
   letter-spacing: -0.015em;
+  color: var(--accent);
+}
+
+#competitions .catalog-section-head {
+  border-bottom-color: var(--rule-strong);
+}
+
+#competitions .catalog-section-head h2 {
+  color: var(--ink);
 }
 
 .catalog-section-note {
@@ -410,7 +477,7 @@ main {
 
 /* Series note (Pulsar Parts I & II) */
 .series-group {
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--astro);
   padding-left: 24px;
   margin: 4rem 0 0;
 }
@@ -426,7 +493,7 @@ main {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--astro);
   margin-bottom: 4px;
 }
 
@@ -447,6 +514,11 @@ main {
 .entry {
   padding: 4rem 0;
   border-bottom: 1px solid var(--rule);
+}
+
+.entry-meta {
+  border-left: 2px solid var(--entry-accent);
+  padding-left: 10px;
 }
 
 .catalog-section > .entry:first-of-type {
@@ -481,7 +553,7 @@ main {
 }
 
 .entry-tag {
-  color: var(--accent);
+  color: var(--entry-accent);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -492,7 +564,7 @@ main {
 }
 
 .entry-status {
-  color: var(--ink);
+  color: var(--entry-accent);
   font-weight: 500;
 }
 
@@ -575,13 +647,13 @@ main {
 
 .action-link:hover,
 .action-btn:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--entry-accent);
+  border-bottom-color: var(--entry-accent);
 }
 
 .action-btn-primary {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--entry-accent);
+  border-bottom-color: var(--entry-accent);
 }
 
 .action-caret {
@@ -638,7 +710,7 @@ main {
 
 .analysis-body {
   padding: 16px 0 8px 20px;
-  border-left: 1px solid var(--rule-strong);
+  border-left: 2px solid var(--entry-accent);
   margin-top: 8px;
   font-size: 0.96rem;
   line-height: 1.66;
@@ -684,8 +756,8 @@ main {
   max-width: 66ch;
   margin: 1.4em 0;
   padding: 14px 18px;
-  background: var(--surface);
-  border-left: 2px solid var(--accent);
+  background: var(--entry-tint);
+  border-left: 3px solid var(--entry-accent);
 }
 
 .eq-label {
@@ -693,7 +765,7 @@ main {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  color: var(--entry-accent);
   margin-bottom: 8px;
 }
 
@@ -861,7 +933,8 @@ main {
   margin: 24px 0;
   padding: 16px 18px;
   border: 1px solid var(--rule);
-  background: var(--surface);
+  border-left: 3px solid var(--music-accent);
+  background: var(--music-tint);
 }
 
 .audio-panel-head {
@@ -2148,13 +2221,13 @@ main {
       if (icon) icon.innerHTML = sunSvg;
       if (label) label.textContent = 'Light';
       if (btn) btn.setAttribute('aria-label', 'Switch to light theme');
-      if (meta) meta.setAttribute('content', '#141413');
+      if (meta) meta.setAttribute('content', '#131416');
     } else {
       root.removeAttribute('data-theme');
       if (icon) icon.innerHTML = moonSvg;
       if (label) label.textContent = 'Dark';
       if (btn) btn.setAttribute('aria-label', 'Switch to dark theme');
-      if (meta) meta.setAttribute('content', '#f9f8f5');
+      if (meta) meta.setAttribute('content', '#f8f6f0');
     }
     if (save) {
       try { localStorage.setItem('site-theme', theme); } catch (e) {}
